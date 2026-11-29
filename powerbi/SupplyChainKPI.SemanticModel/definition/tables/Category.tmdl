@@ -1,0 +1,65 @@
+table Category
+	lineageTag: 0ac18dbf-2d13-53e8-9067-aed5c236fccf
+
+	column 'Category Key'
+		dataType: int64
+		isHidden
+		lineageTag: 0e8afb2d-a0b1-5159-8a6e-8d230de0ec49
+		summarizeBy: none
+		sourceColumn: category_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Code'
+		dataType: string
+		isHidden
+		lineageTag: 2f162d26-2219-5417-bd8b-85abdaa04fa1
+		summarizeBy: none
+		sourceColumn: category_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 138d97e0-491a-5373-b3a7-237e02605c47
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category (PT)'
+		dataType: string
+		lineageTag: be5b4f69-f675-5a89-84e4-f824345ad9d0
+		summarizeBy: none
+		sourceColumn: category_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Ratio'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 88ec89c6-23a8-55a2-8b7d-af04d559550e
+		summarizeBy: sum
+		sourceColumn: cost_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Days Cover'
+		dataType: int64
+		lineageTag: fdfa4f7a-e823-5719-a78c-3a2c4ace077e
+		summarizeBy: none
+		sourceColumn: target_days_cover
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Category = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "dw", Item = "dim_category"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

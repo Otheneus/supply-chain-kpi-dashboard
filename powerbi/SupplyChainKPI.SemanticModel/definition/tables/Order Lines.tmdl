@@ -1,0 +1,149 @@
+table 'Order Lines'
+	lineageTag: cdc454fd-abc5-5880-8c6c-c8c59a43c581
+
+	column 'Order Line Key'
+		dataType: int64
+		isHidden
+		lineageTag: 6c389434-fb1c-5dee-bb95-dfc15f3d1be0
+		summarizeBy: none
+		sourceColumn: order_line_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 28997430-8cee-504c-8fc3-13d7e34a46ee
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Number'
+		dataType: int64
+		lineageTag: 935c2f92-f891-5fc5-907c-1b6fe57cda9f
+		summarizeBy: none
+		sourceColumn: line_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date Key'
+		dataType: int64
+		isHidden
+		lineageTag: 06be8167-2ced-5137-ba29-e8f0b580f7d4
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipping Limit Date Key'
+		dataType: int64
+		isHidden
+		lineageTag: e8b67979-4b1e-5584-ace4-1e1d654c5e93
+		summarizeBy: none
+		sourceColumn: shipping_limit_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		lineageTag: f91c601c-f847-50fa-9ccc-b0e01897193c
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Region Key'
+		dataType: int64
+		isHidden
+		lineageTag: 61ead70f-0361-59d6-a387-040158545504
+		summarizeBy: none
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		lineageTag: 5bbd4845-b576-52ef-9cfa-4f10668dce2d
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seller Key'
+		dataType: int64
+		isHidden
+		lineageTag: ffa993d6-47a4-568e-a683-d465856041df
+		summarizeBy: none
+		sourceColumn: seller_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Status'
+		dataType: string
+		lineageTag: 5394eda4-2534-5476-b93a-e0387b471b9b
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Cancelled'
+		dataType: int64
+		isHidden
+		lineageTag: c55353c6-e729-5a9b-871e-6ae7cbf1ff33
+		summarizeBy: none
+		sourceColumn: is_cancelled
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		isHidden
+		lineageTag: b503b2ca-e07e-579b-a860-92295cd29d38
+		summarizeBy: none
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: ea65b426-c903-57be-b2ef-0d60a681ac58
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column Freight
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: c86b5656-b7b3-5965-8780-189a3065e52b
+		summarizeBy: sum
+		sourceColumn: freight
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Est Unit Cost'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 5340f0c1-940c-51c5-ab8c-082d79b635f3
+		summarizeBy: sum
+		sourceColumn: est_unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Order Lines' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "dw", Item = "fact_orders"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

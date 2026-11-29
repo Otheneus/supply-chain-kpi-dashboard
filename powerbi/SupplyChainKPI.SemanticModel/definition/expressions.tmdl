@@ -1,0 +1,10 @@
+expression PgServer = "localhost" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 4b05c3d9-9cf0-5d1a-b6c8-9c4abda74f98
+
+	annotation PBI_ResultType = Text
+
+expression PgDatabase = "supplychain" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 57ae65dc-b232-5ca0-a202-0f3536c29e6f
+
+	annotation PBI_ResultType = Text
+

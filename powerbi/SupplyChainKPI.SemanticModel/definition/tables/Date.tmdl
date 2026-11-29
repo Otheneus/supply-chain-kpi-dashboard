@@ -1,0 +1,159 @@
+table Date
+	lineageTag: d5dbfbac-aab8-579e-a949-76e29b153284
+	dataCategory: Time
+
+	column 'Date Key'
+		dataType: int64
+		isHidden
+		lineageTag: a76db986-4645-533d-8daa-eb8ac158549b
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 4efba751-b27c-5794-9c14-6ae22f33c459
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d2a8b49-da8a-5d51-9746-b568a4a0b2bb
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 63153125-94eb-5786-99e5-448c872c63a2
+		summarizeBy: none
+		sourceColumn: quarter_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		lineageTag: 1c082934-64f5-5563-a103-f4d6e087c0ea
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 48c63a07-116b-515a-88f1-1b03d5fa3420
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: cf890bb4-bdfb-52d1-84a5-328f5e2cf60e
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ISO Week'
+		dataType: int64
+		lineageTag: 7ba78ab8-6334-5044-80b1-bb3feb39cc0c
+		summarizeBy: none
+		sourceColumn: iso_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week Number'
+		dataType: int64
+		isHidden
+		lineageTag: 43e75ec9-541f-538b-9ef2-bc4acd3c24fd
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week'
+		dataType: string
+		lineageTag: 7c0dadef-19fc-5cb4-877c-1c9c433d7449
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: 'Day of Week Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekend'
+		dataType: int64
+		lineageTag: 04fe3a49-b465-5939-a614-e216a793c9dd
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 0afaf630-1c8b-5805-be04-f08bee8e78d6
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'In Reporting Window'
+		dataType: int64
+		lineageTag: 0d30eab5-e84a-5e50-bd3c-0ed4f089516f
+		summarizeBy: none
+		sourceColumn: in_reporting_window
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Key'
+		dataType: int64
+		isHidden
+		lineageTag: 60349762-e44b-5e2d-9b56-b15413cbc48d
+		summarizeBy: none
+		sourceColumn: month_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Label'
+		dataType: string
+		lineageTag: ba165985-28f4-518d-a161-a48ce9b1f01b
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: 'Month Key'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'quarter 2'
+		dataType: int64
+		formatString: 0
+		lineageTag: b7a2d665-6852-44e3-b661-678dc006ba82
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "dw", Item = "dim_date"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

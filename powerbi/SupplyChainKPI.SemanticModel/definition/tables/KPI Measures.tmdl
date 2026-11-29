@@ -1,0 +1,425 @@
+table 'KPI Measures'
+	lineageTag: 3b1b24b8-d284-5385-a30a-f5c87c8822f4
+
+	/// Item revenue (price x quantity) on orders that were not cancelled.
+	measure 'Net Sales' =
+			CALCULATE (
+			    SUMX ( 'Order Lines', 'Order Lines'[Unit Price] * 'Order Lines'[Quantity] ),
+			    'Order Lines'[Is Cancelled] = 0
+			)
+		formatString: \R$ #,0
+		displayFolder: Sales
+		lineageTag: 5f310008-4ab6-5a2d-80b5-8e1d0f7d5394
+
+	/// Freight charged to customers on non-cancelled orders.
+	measure 'Freight Revenue' = CALCULATE ( SUM ( 'Order Lines'[Freight] ), 'Order Lines'[Is Cancelled] = 0 )
+		formatString: \R$ #,0
+		displayFolder: Sales
+		lineageTag: 23588ac5-8dc1-55bf-9c21-8bc36893bbab
+
+	/// Distinct non-cancelled orders.
+	measure Orders = CALCULATE ( DISTINCTCOUNT ( 'Order Lines'[Order ID] ), 'Order Lines'[Is Cancelled] = 0 )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 5f35f743-435f-57e8-b26f-f253fdae230e
+
+	/// Units sold on non-cancelled orders.
+	measure Units = CALCULATE ( SUM ( 'Order Lines'[Quantity] ), 'Order Lines'[Is Cancelled] = 0 )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 7a1fd2ab-0a61-5640-85b3-b2e1f98cc483
+
+	/// Net sales per order.
+	measure 'Avg Order Value' = DIVIDE ( [Net Sales], [Orders] )
+		formatString: \R$ #,0
+		displayFolder: Sales
+		lineageTag: aae40bcd-ae7a-512f-921a-1d0ae19bb79e
+
+	/// Distinct customers with a non-cancelled order.
+	measure Customers = CALCULATE ( DISTINCTCOUNT ( 'Order Lines'[Customer Key] ), 'Order Lines'[Is Cancelled] = 0 )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 802a17e8-c2bb-5fef-99d4-9baef746aea9
+
+	/// Share of orders cancelled or unavailable.
+	measure 'Cancellation Rate' =
+			DIVIDE (
+			    CALCULATE ( DISTINCTCOUNT ( 'Order Lines'[Order ID] ), 'Order Lines'[Is Cancelled] = 1 ),
+			    DISTINCTCOUNT ( 'Order Lines'[Order ID] )
+			)
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 60d47615-5206-5475-80f0-78fde037a0bf
+
+	/// Freight as a share of item revenue.
+	measure 'Freight % of Sales' = DIVIDE ( [Freight Revenue], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 5f5f28f4-4d0a-52f1-88d9-14c10452e88c
+
+	/// Net sales in the same period last year.
+	measure 'Net Sales PY' = CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[In Reporting Window] = 1 )
+		formatString: \R$ #,0
+		displayFolder: Growth
+		lineageTag: 711770eb-8e74-51b5-ae7a-5f587f30e991
+
+	/// Year-over-year growth in net sales. Blank when there is no prior-year value to compare.
+	measure 'Net Sales YoY %' =
+			VAR _cy = [Net Sales]
+			VAR _py = [Net Sales PY]
+			RETURN
+			    IF ( NOT ISBLANK ( _py ) && NOT ISBLANK ( _cy ), DIVIDE ( _cy - _py, _py ) )
+		formatString: 0.0%
+		displayFolder: Growth
+		lineageTag: 99185b61-392d-564e-99b4-d68929f8e238
+
+	/// Orders in the same period last year.
+	measure 'Orders PY' = CALCULATE ( [Orders], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[In Reporting Window] = 1 )
+		formatString: #,0
+		displayFolder: Growth
+		lineageTag: ab23eca4-7a39-5075-8fdb-65aee3e9e7ca
+
+	/// Year-over-year growth in orders.
+	measure 'Orders YoY %' =
+			VAR _cy = [Orders]
+			VAR _py = [Orders PY]
+			RETURN
+			    IF ( NOT ISBLANK ( _py ) && NOT ISBLANK ( _cy ), DIVIDE ( _cy - _py, _py ) )
+		formatString: 0.0%
+		displayFolder: Growth
+		lineageTag: 705f2b90-0034-53c9-b6e0-ac263ac3a7d0
+
+	/// Year-to-date net sales.
+	measure 'Net Sales YTD' = CALCULATE ( [Net Sales], DATESYTD ( 'Date'[Date] ), 'Date'[In Reporting Window] = 1 )
+		formatString: \R$ #,0
+		displayFolder: Growth
+		lineageTag: 28b8a20b-b1a2-56f2-8680-8ff4a538f2d2
+
+	/// Prior-year YTD net sales, to the same day.
+	measure 'Net Sales YTD PY' = CALCULATE ( [Net Sales YTD], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[In Reporting Window] = 1 )
+		formatString: \R$ #,0
+		displayFolder: Growth
+		lineageTag: 5d05e99b-5d1d-5736-bb77-db0c9541a0cb
+
+	/// YTD net sales versus prior-year YTD.
+	measure 'Net Sales YTD YoY %' =
+			VAR _py = [Net Sales YTD PY]
+			RETURN
+			    IF ( NOT ISBLANK ( _py ), DIVIDE ( [Net Sales YTD] - _py, _py ) )
+		formatString: 0.0%
+		displayFolder: Growth
+		lineageTag: 06956b4e-0352-5a88-872f-9c8ad6516153
+
+	/// Orders with a recorded customer delivery.
+	measure 'Delivered Orders' = CALCULATE ( COUNTROWS ( Shipments ), Shipments[Is Delivered] = 1 )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: c71fdaa4-cf8b-51da-bd26-e15d6767dd82
+
+	/// Delivered orders that arrived by the promised (estimated) date.
+	measure 'On-Time Orders' = CALCULATE ( COUNTROWS ( Shipments ), Shipments[Is On Time] = 1 )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: e43ace2d-3744-55e5-8eca-03211ce0d232
+
+	/// Delivered orders that arrived after the promised date.
+	measure 'Late Orders' = [Delivered Orders] - [On-Time Orders]
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: 860df197-2598-5de9-b724-34854afade1a
+
+	/// On-time delivery: share of delivered orders that arrived by the promised date.
+	measure 'OTD %' = DIVIDE ( [On-Time Orders], [Delivered Orders] )
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: 75157dfa-df54-5d64-ae18-59f98a060de1
+
+	/// Service-level target for on-time delivery.
+	measure 'OTD Target' = 0.93
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: c9ab12ae-3204-5091-b164-0b04f4a3fee8
+
+	/// OTD % minus target, in percentage points.
+	measure 'OTD vs Target (pp)' = IF ( NOT ISBLANK ( [OTD %] ), ( [OTD %] - [OTD Target] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Delivery
+		lineageTag: c998ed88-0b75-5c0d-bb4f-e9cc0bd2cf7f
+
+	/// On-time delivery in the same period last year.
+	measure 'OTD % PY' = CALCULATE ( [OTD %], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[In Reporting Window] = 1 )
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: aa6840f5-0d6e-5284-9462-54b98880fdd1
+
+	/// Change in OTD % versus last year, in percentage points.
+	measure 'OTD % YoY (pp)' =
+			VAR _py = [OTD % PY]
+			RETURN
+			    IF ( NOT ISBLANK ( _py ) && NOT ISBLANK ( [OTD %] ), ( [OTD %] - _py ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Delivery
+		lineageTag: 8d7f986f-4073-59b1-8094-b6ef25f7aa58
+
+	/// OTD % with orders dated by the day they were delivered instead of the day they were placed.
+	measure 'OTD % by Delivery Date' =
+			CALCULATE (
+			    [OTD %],
+			    USERELATIONSHIP ( Shipments[Delivered Date Key], 'Date'[Date Key] )
+			)
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: fd993a1c-040d-520a-b698-5cf9f8b8119d
+
+	/// Average days past the promised date, for late orders only.
+	measure 'Avg Days Late' = CALCULATE ( AVERAGE ( Shipments[Days Late] ), Shipments[Is On Time] = 0 )
+		formatString: 0.0
+		displayFolder: Delivery
+		lineageTag: 68ad5596-84a7-5d72-ba53-42256e6e1aab
+
+	/// Average customer review score (1-5).
+	measure 'Avg Review Score' = AVERAGE ( Shipments[Review Score] )
+		formatString: 0.00
+		displayFolder: Delivery
+		lineageTag: 3a34787e-851d-5277-b3a9-a531ccf79076
+
+	/// Review score of late orders minus that of on-time orders.
+	measure 'Review Score Gap Late vs On-Time' =
+			CALCULATE ( [Avg Review Score], Shipments[Is On Time] = 0 )
+			    - CALCULATE ( [Avg Review Score], Shipments[Is On Time] = 1 )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Delivery
+		lineageTag: 7830fe4a-ff43-5843-9c3f-b4fae4eaa2f2
+
+	/// Average days from purchase to customer delivery.
+	measure 'Avg Lead Time (days)' = AVERAGE ( Shipments[Lead Time Days] )
+		formatString: 0.0
+		displayFolder: Lead Time
+		lineageTag: 17790ecc-5903-5fe9-8786-d6fc43b908e3
+
+	/// Median days from purchase to delivery.
+	measure 'Median Lead Time (days)' = MEDIAN ( Shipments[Lead Time Days] )
+		formatString: 0.0
+		displayFolder: Lead Time
+		lineageTag: a84bb64f-e883-5b6f-b336-8388a5ac37e4
+
+	/// 90th percentile of lead time - the slow tail.
+	measure 'P90 Lead Time (days)' = PERCENTILE.INC ( Shipments[Lead Time Days], 0.9 )
+		formatString: 0.0
+		displayFolder: Lead Time
+		lineageTag: 31bbd9cb-67ad-5324-b224-fcb49ca35ccf
+
+	/// Average lead time in the same period last year.
+	measure 'Avg Lead Time PY' = CALCULATE ( [Avg Lead Time (days)], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[In Reporting Window] = 1 )
+		formatString: 0.0
+		displayFolder: Lead Time
+		lineageTag: a5909e5b-3f23-5bd3-ad62-ffb4c535173e
+
+	/// Change in average lead time versus last year.
+	measure 'Lead Time YoY (days)' =
+			VAR _py = [Avg Lead Time PY]
+			RETURN
+			    IF ( NOT ISBLANK ( _py ), [Avg Lead Time (days)] - _py )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Lead Time
+		lineageTag: c8ece992-0c29-5ce2-9ee4-5a84b49d4072
+
+	/// Purchase to hand-off to the carrier.
+	measure 'Avg Handling (days)' = AVERAGE ( Shipments[Handling Days] )
+		formatString: 0.0
+		displayFolder: Lead Time
+		lineageTag: 08b5643c-c6bc-59ab-b626-27d41a735eed
+
+	/// Carrier hand-off to customer delivery.
+	measure 'Avg Transit (days)' = AVERAGE ( Shipments[Transit Days] )
+		formatString: 0.0
+		displayFolder: Lead Time
+		lineageTag: 7ffb2cce-462e-50f2-8089-262ce5b9f03f
+
+	/// Purchase to the delivery date promised at checkout.
+	measure 'Avg Promised (days)' = AVERAGE ( Shipments[Promised Days] )
+		formatString: 0.0
+		displayFolder: Lead Time
+		lineageTag: 187f3bae-e373-545c-8754-716e3e76cc15
+
+	/// How many days early orders arrive versus the promise, on average (negative = late).
+	measure 'Avg Buffer vs Promise (days)' =
+			CALCULATE (
+			    AVERAGEX ( Shipments, Shipments[Promised Days] - Shipments[Lead Time Days] ),
+			    Shipments[Is Delivered] = 1
+			)
+		formatString: 0.0
+		displayFolder: Lead Time
+		lineageTag: 9eec9f5a-4896-589f-91bd-50552417e7c6
+
+	/// Estimated cost of goods sold (simulated unit cost x quantity).
+	measure COGS =
+			CALCULATE (
+			    SUMX ( 'Order Lines', 'Order Lines'[Est Unit Cost] * 'Order Lines'[Quantity] ),
+			    'Order Lines'[Is Cancelled] = 0
+			)
+		formatString: \R$ #,0
+		displayFolder: Inventory
+		lineageTag: fa9f4f6e-d48f-5e22-b924-830a8268ebeb
+
+	/// 1 - COGS / net sales (simulated cost).
+	measure 'Gross Margin %' = DIVIDE ( [Net Sales] - [COGS], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: Inventory
+		lineageTag: 9f85fc03-d474-5bdd-81f0-b312b4ad1ddb
+
+	/// Stock value at the last month end in the period (semi-additive).
+	measure 'Closing Stock Value' =
+			VAR _last =
+			    CALCULATE ( MAX ( 'Inventory Snapshot'[Snapshot Date Key] ) )
+			RETURN
+			    CALCULATE (
+			        SUM ( 'Inventory Snapshot'[Closing Stock Value] ),
+			        'Date'[Date Key] = _last
+			    )
+		formatString: \R$ #,0
+		displayFolder: Inventory
+		lineageTag: 7dc7927a-cd8a-58c9-b7cc-20736837987c
+
+	/// Average of month-end stock values in the period.
+	measure 'Avg Inventory Value' =
+			AVERAGEX (
+			    VALUES ( 'Inventory Snapshot'[Snapshot Date Key] ),
+			    CALCULATE ( SUM ( 'Inventory Snapshot'[Closing Stock Value] ) )
+			)
+		formatString: \R$ #,0
+		displayFolder: Inventory
+		lineageTag: 8ced4814-ce3e-5276-a68e-6889ff716fca
+
+	/// Trailing-twelve-month COGS / average month-end stock value, ending at the last snapshot in context. Annualised when fewer than 12 snapshots exist.
+	measure 'Inventory Turns (TTM)' =
+			VAR _end =
+			    CALCULATE ( MAX ( 'Date'[Date] ), 'Inventory Snapshot' )
+			VAR _window =
+			    DATESINPERIOD ( 'Date'[Date], _end, -12, MONTH )
+			VAR _firstKey =
+			    CALCULATE ( MIN ( 'Inventory Snapshot'[Snapshot Date Key] ), REMOVEFILTERS ( 'Date' ) )
+			VAR _firstSnap =
+			    DATE ( INT ( _firstKey / 10000 ), MOD ( INT ( _firstKey / 100 ), 100 ), 1 )
+			VAR _months =
+			    CALCULATE ( DISTINCTCOUNT ( 'Inventory Snapshot'[Snapshot Date Key] ), _window )
+			VAR _cogs =
+			    CALCULATE ( [COGS], _window, 'Date'[Date] >= _firstSnap )
+			VAR _inv =
+			    CALCULATE ( [Avg Inventory Value], _window )
+			RETURN
+			    IF ( _months > 0, DIVIDE ( _cogs, _inv ) * DIVIDE ( 12, _months ) )
+		formatString: 0.00
+		displayFolder: Inventory
+		lineageTag: dbc3aded-75e5-551c-b1eb-e095b2fe0413
+
+	/// 365 / inventory turns: days of stock on hand.
+	measure 'Days of Inventory (TTM)' = DIVIDE ( 365, [Inventory Turns (TTM)] )
+		formatString: 0.0
+		displayFolder: Inventory
+		lineageTag: 1c0f2702-466b-5b26-bed8-404e8cc5c1fd
+
+	/// Inventory turns one year earlier.
+	measure 'Inventory Turns PY' = CALCULATE ( [Inventory Turns (TTM)], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[In Reporting Window] = 1 )
+		formatString: 0.00
+		displayFolder: Inventory
+		lineageTag: 074367c7-9efc-53b5-ae00-d170b72c3819
+
+	/// YTD orders versus prior-year YTD.
+	measure 'Orders YTD YoY %' =
+			VAR _cy = CALCULATE ( [Orders], DATESYTD ( 'Date'[Date] ), 'Date'[In Reporting Window] = 1 )
+			VAR _py = CALCULATE ( CALCULATE ( [Orders], DATESYTD ( 'Date'[Date] ), 'Date'[In Reporting Window] = 1 ), SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _py ), DIVIDE ( _cy - _py, _py ) )
+		formatString: 0.0%
+		displayFolder: Growth
+		lineageTag: e0af854a-bca7-57d2-b739-cedbf723e1c8
+
+	/// Card label text: Net Sales YTD YoY %, formatted.
+	measure 'Label Net Sales' =
+			VAR _v = [Net Sales YTD YoY %]
+			RETURN
+			    IF ( ISBLANK ( _v ), " ", FORMAT ( _v, "+0%;-0%" ) & " YTD vs LY" )
+		displayFolder: Card Labels
+		lineageTag: f650c9a8-cae3-53ec-bee5-9d10833d7977
+
+	/// Card label text: Orders YTD YoY %, formatted.
+	measure 'Label Orders' =
+			VAR _v = [Orders YTD YoY %]
+			RETURN
+			    IF ( ISBLANK ( _v ), " ", FORMAT ( _v, "+0%;-0%" ) & " YTD vs LY" )
+		displayFolder: Card Labels
+		lineageTag: 3a09b953-b7d0-5efc-951c-75aafe8503c6
+
+	/// Card label text: OTD vs Target (pp), formatted.
+	measure 'Label OTD' =
+			VAR _v = [OTD vs Target (pp)]
+			RETURN
+			    IF ( ISBLANK ( _v ), " ", FORMAT ( _v, "+0.0;-0.0" ) & " pp vs 93% target" )
+		displayFolder: Card Labels
+		lineageTag: 83608612-a771-5fa0-85b1-c7bc729cc983
+
+	/// Card label text: OTD % YoY (pp), formatted.
+	measure 'Label OTD YoY' =
+			VAR _v = [OTD % YoY (pp)]
+			RETURN
+			    IF ( ISBLANK ( _v ), " ", FORMAT ( _v, "+0.0;-0.0" ) & " pp vs LY" )
+		displayFolder: Card Labels
+		lineageTag: eb130ff0-2310-529c-b021-d6549668af62
+
+	/// Card label text: Median Lead Time (days), formatted.
+	measure 'Label Lead Time' =
+			VAR _v = [Median Lead Time (days)]
+			RETURN
+			    IF ( ISBLANK ( _v ), " ", FORMAT ( _v, "0.0" ) & " days median" )
+		displayFolder: Card Labels
+		lineageTag: 89096b45-389d-506d-9574-0708eab49242
+
+	/// Card label text: Days of Inventory (TTM), formatted.
+	measure 'Label Turns' =
+			VAR _v = [Days of Inventory (TTM)]
+			RETURN
+			    IF ( ISBLANK ( _v ), " ", FORMAT ( _v, "0" ) & " days of stock" )
+		displayFolder: Card Labels
+		lineageTag: 473ad9c9-aea1-5e0b-ab56-948c1347f6e5
+
+	/// Card label text: Review Score Gap Late vs On-Time, formatted.
+	measure 'Label Review' =
+			VAR _v = [Review Score Gap Late vs On-Time]
+			RETURN
+			    IF ( ISBLANK ( _v ), " ", FORMAT ( _v, "+0.00;-0.00" ) & " late vs on-time" )
+		displayFolder: Card Labels
+		lineageTag: 22c79a78-96a0-532a-a2c5-4fa01ffffd08
+
+	/// Card label text: Avg Promised (days), formatted.
+	measure 'Label Buffer' =
+			VAR _v = [Avg Promised (days)]
+			RETURN
+			    IF ( ISBLANK ( _v ), " ", FORMAT ( _v, "0.0" ) & " days promised" )
+		displayFolder: Card Labels
+		lineageTag: b509eedb-10b3-50ea-ba45-6c6db99e21ff
+
+	/// Card label text: Net Sales YTD YoY %, formatted.
+	measure 'Label Sales YTD' =
+			VAR _v = [Net Sales YTD YoY %]
+			RETURN
+			    IF ( ISBLANK ( _v ), " ", FORMAT ( _v, "+0%;-0%" ) & " vs LY YTD" )
+		displayFolder: Card Labels
+		lineageTag: 15cf91b1-cd93-5ebb-a860-2add0c2a88fd
+
+	column _
+		dataType: string
+		isHidden
+		lineageTag: cb00ec9c-fbfd-59ce-aa8b-a76ff7e3b95d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [_]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'KPI Measures' = calculated
+		mode: import
+		source = ROW ( "_", BLANK () )
+
+	annotation PBI_Id = 8ce0518a7c3d57daaa6f5bef435ba30e
+

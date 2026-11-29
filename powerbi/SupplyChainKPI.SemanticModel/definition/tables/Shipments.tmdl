@@ -1,0 +1,245 @@
+table Shipments
+	lineageTag: 922ebe1a-9f95-5edc-9acf-f718802530db
+
+	column 'Shipment Key'
+		dataType: int64
+		isHidden
+		lineageTag: 593f60ea-1d3a-5aaf-981c-44d3eb896831
+		summarizeBy: none
+		sourceColumn: shipment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 9768d3ef-1acf-5833-a1d1-1ff4aeab9c03
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date Key'
+		dataType: int64
+		isHidden
+		lineageTag: f6946807-aed5-5d0a-8c82-b697c71fdb5d
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipped Date Key'
+		dataType: int64
+		isHidden
+		lineageTag: e9938771-8f62-5b42-a1ad-3dec6f2aaa87
+		summarizeBy: none
+		sourceColumn: shipped_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivered Date Key'
+		dataType: int64
+		isHidden
+		lineageTag: 9165d065-7e49-5258-af44-206ad7c6caac
+		summarizeBy: none
+		sourceColumn: delivered_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Promised Date Key'
+		dataType: int64
+		isHidden
+		lineageTag: 499cf4fe-0fc4-5a6f-9466-c4f90beecfe1
+		summarizeBy: none
+		sourceColumn: promised_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		lineageTag: 100e6199-abd6-52b7-bb1f-e38feed5925f
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Region Key'
+		dataType: int64
+		isHidden
+		lineageTag: fbeeab47-ad58-5ff8-8cf5-f25567891c1a
+		summarizeBy: none
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seller Key'
+		dataType: int64
+		isHidden
+		lineageTag: 20a54af7-b3c0-517f-aad4-8af14d2b43f3
+		summarizeBy: none
+		sourceColumn: seller_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Status'
+		dataType: string
+		lineageTag: fe17cfe6-edf8-598b-9943-5e83ccf40603
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Count'
+		dataType: int64
+		isHidden
+		lineageTag: 9db02016-d4b1-5e4c-b2e6-33b60b42448f
+		summarizeBy: none
+		sourceColumn: line_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seller Count'
+		dataType: int64
+		isHidden
+		lineageTag: 3b9fd25c-2922-5b9e-bf46-230ccd22e1fe
+		summarizeBy: none
+		sourceColumn: seller_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Multi Seller'
+		dataType: int64
+		lineageTag: 30725df4-73b0-5b7e-b182-d0f5ee421f9e
+		summarizeBy: none
+		sourceColumn: is_multi_seller
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Goods Value'
+		dataType: double
+		isHidden
+		lineageTag: 8295f73c-3670-5408-8d71-bd91ba61bfd5
+		summarizeBy: sum
+		sourceColumn: goods_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Freight
+		dataType: double
+		isHidden
+		lineageTag: 58b670df-5869-5926-839c-c5d53c586b30
+		summarizeBy: sum
+		sourceColumn: freight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Approval Hours'
+		dataType: double
+		isHidden
+		lineageTag: df42a563-ca19-5b70-a735-58b11880ed3e
+		summarizeBy: sum
+		sourceColumn: approval_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Handling Days'
+		dataType: double
+		isHidden
+		lineageTag: 53411a95-d345-5502-9f3f-e65262e5eae6
+		summarizeBy: sum
+		sourceColumn: handling_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Transit Days'
+		dataType: double
+		isHidden
+		lineageTag: 26837e82-c1ff-57ac-b16d-964090409e14
+		summarizeBy: sum
+		sourceColumn: transit_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Lead Time Days'
+		dataType: double
+		isHidden
+		lineageTag: fc279976-31ca-52a6-a530-17accc4a10de
+		summarizeBy: sum
+		sourceColumn: lead_time_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Promised Days'
+		dataType: double
+		isHidden
+		lineageTag: 87c46c20-82a2-54e2-8706-48039bc159c3
+		summarizeBy: sum
+		sourceColumn: promised_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Is Delivered'
+		dataType: int64
+		isHidden
+		lineageTag: 0375f7b0-9207-5786-b656-f5207f38879e
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is On Time'
+		dataType: int64
+		isHidden
+		lineageTag: a9ab0b97-daf8-5283-bc2f-cfc808d0c818
+		summarizeBy: none
+		sourceColumn: is_on_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Late'
+		dataType: double
+		isHidden
+		lineageTag: 4f9a3cf7-3f34-54ff-b405-eb1f49c97814
+		summarizeBy: sum
+		sourceColumn: days_late
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Review Score'
+		dataType: double
+		isHidden
+		lineageTag: 4d07c560-2269-5ce6-b8a9-63eb0640aca5
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Shipments = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "dw", Item = "fact_shipments"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

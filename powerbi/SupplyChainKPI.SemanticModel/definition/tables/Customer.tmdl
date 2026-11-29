@@ -1,0 +1,76 @@
+table Customer
+	lineageTag: f1911fe2-bc30-5e4b-a90d-a3ec08e8f0ad
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		lineageTag: 519c3a43-34cb-50a3-8740-43eb5674abf5
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 2c08a2eb-4538-5f22-a8cc-b8bcb5dc2a6a
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: decfe0dc-46bd-5299-815f-720359a9bd86
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Code'
+		dataType: string
+		lineageTag: 8af531fd-0d0b-5ed8-8f91-4ca4623806a5
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Zip Prefix'
+		dataType: string
+		lineageTag: 5f313231-c243-503b-aefb-2a35b198df2d
+		summarizeBy: none
+		sourceColumn: zip_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Region Key'
+		dataType: int64
+		isHidden
+		lineageTag: 87e5754a-dc45-5777-b526-64da269bbdca
+		summarizeBy: none
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Order Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: cd461065-f7b1-5f94-9921-e72a9f73c65d
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "dw", Item = "dim_customer"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,35 @@
+// Run against the open model (DAX Studio, or scripts/tom.ps1 -Action query -Dax "<one EVALUATE>").
+// Expected values come from sql/03_kpi_reference.sql on the same warehouse.
+// The report has a report-level filter 'Date'[In Reporting Window] = 1 (Jan 2017 - Aug 2018);
+// the first query applies the same filter.
+
+// 1. Headline KPIs by year, inside the reporting window
+//    expected: OTD 2017 94.35% / 2018 92.27%, lead time 13.03 / 12.14 d,
+//              2018 YTD YoY +138.3%, turns (TTM to Aug 2018) 5.78
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        'Date'[Year],
+        "Delivered Orders", [Delivered Orders],
+        "OTD %", [OTD %],
+        "Avg Lead Time", [Avg Lead Time (days)],
+        "Net Sales", [Net Sales],
+        "Orders", [Orders],
+        "Net Sales YTD YoY %", [Net Sales YTD YoY %],
+        "Inventory Turns TTM", [Inventory Turns (TTM)],
+        "Days of Inventory", [Days of Inventory (TTM)]
+    ),
+    'Date'[In Reporting Window] = 1
+)
+ORDER BY 'Date'[Year]
+
+// 2. OTD and lead time by customer macro-region, 2018 (all of 2018, like SQL query 5)
+EVALUATE
+SUMMARIZECOLUMNS (
+    Region[Macro Region],
+    TREATAS ( { 2018 }, 'Date'[Year] ),
+    "Delivered", [Delivered Orders],
+    "OTD %", [OTD %],
+    "Avg Lead Time", [Avg Lead Time (days)]
+)
+ORDER BY [OTD %]
