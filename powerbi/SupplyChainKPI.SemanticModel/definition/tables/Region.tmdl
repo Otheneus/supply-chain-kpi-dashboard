@@ -1,0 +1,71 @@
+table Region
+	lineageTag: f5d4e22f-9e15-5cc0-9b01-fee1dd732629
+
+	column 'Region Key'
+		dataType: int64
+		isHidden
+		lineageTag: 79be61b2-05f7-5295-9207-aa4cfd25c5b9
+		summarizeBy: none
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Code'
+		dataType: string
+		lineageTag: 8eb3fc9f-c6f7-5bed-af62-f88cef96aea1
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 242636c5-be54-5ad3-8cc8-26dca5a41487
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Macro Region'
+		dataType: string
+		lineageTag: 332b1303-d16a-5718-832e-076fa8305d29
+		summarizeBy: none
+		sourceColumn: macro_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		lineageTag: 6cc6ecec-0165-56f6-8a21-b63a79487b1d
+		dataCategory: Latitude
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: 887cfe72-54fd-5251-b0ab-e8299427861c
+		dataCategory: Longitude
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Region = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "dw", Item = "dim_region"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

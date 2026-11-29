@@ -1,0 +1,64 @@
+table Seller
+	lineageTag: ab7abe84-b234-519c-965f-545a5c5d6130
+
+	column 'Seller Key'
+		dataType: int64
+		isHidden
+		lineageTag: 587b9823-dad4-5016-9d29-52ec02ba322c
+		summarizeBy: none
+		sourceColumn: seller_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seller ID'
+		dataType: string
+		lineageTag: 6aaa10ea-a0db-54a0-9fe7-27812d7f1833
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Zip Prefix'
+		dataType: string
+		lineageTag: 6ea7c96c-f85c-58f9-bcf6-4f1287a8b658
+		summarizeBy: none
+		sourceColumn: zip_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: d183908c-1a08-5fb8-8a02-03ce3c4b5eb8
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Code'
+		dataType: string
+		lineageTag: 86828280-0ee3-51f9-9612-2ce5d31fc4d6
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seller Macro Region'
+		dataType: string
+		lineageTag: 4ae8b976-d98c-559c-8502-673e18b875bf
+		summarizeBy: none
+		sourceColumn: seller_macro_region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Seller = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "dw", Item = "dim_seller"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,53 @@
+relationship 35969cb0-149d-59e0-9d96-8a4144fb127f
+	fromColumn: 'Order Lines'.'Order Date Key'
+	toColumn: Date.'Date Key'
+
+relationship 9bb0a83f-b1a9-51a2-abea-01c859b0a8bb
+	fromColumn: 'Order Lines'.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship 865defb8-3402-5eb1-b14d-ec1b31080cc4
+	fromColumn: 'Order Lines'.'Region Key'
+	toColumn: Region.'Region Key'
+
+relationship 10fa54bc-c399-5e77-9a50-2d0813ffd22a
+	fromColumn: 'Order Lines'.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship e4e57962-9c67-5f57-b751-d8d3840ada8c
+	fromColumn: 'Order Lines'.'Seller Key'
+	toColumn: Seller.'Seller Key'
+
+relationship 0b5e1c06-ec66-5a7f-9d75-785f25412928
+	fromColumn: Shipments.'Order Date Key'
+	toColumn: Date.'Date Key'
+
+relationship 89bf7c68-d5e4-5208-9739-17908feb328c
+	isActive: false
+	fromColumn: Shipments.'Delivered Date Key'
+	toColumn: Date.'Date Key'
+
+relationship afcda8d0-d5c5-5506-bbb0-3e9e458786c8
+	fromColumn: Shipments.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship d48680a4-d3f0-511d-9b3b-9ef1287a108d
+	fromColumn: Shipments.'Region Key'
+	toColumn: Region.'Region Key'
+
+relationship 71fa7af9-f3f2-51b6-9eb4-59916715517a
+	fromColumn: Shipments.'Seller Key'
+	toColumn: Seller.'Seller Key'
+
+relationship 311e64d7-8088-5fa7-a16f-501c87deb79f
+	fromColumn: Product.'Category Key'
+	toColumn: Category.'Category Key'
+
+relationship 48e17ccd-6992-572d-bfd7-a7f8f9a60373
+	fromColumn: 'Inventory Snapshot'.'Snapshot Date Key'
+	toColumn: Date.'Date Key'
+
+relationship 1c6cb62e-84e0-5878-8317-802615dd1c4e
+	fromColumn: 'Inventory Snapshot'.'Category Key'
+	toColumn: Category.'Category Key'
+

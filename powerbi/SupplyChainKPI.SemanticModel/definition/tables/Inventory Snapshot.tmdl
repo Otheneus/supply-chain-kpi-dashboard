@@ -1,0 +1,51 @@
+table 'Inventory Snapshot'
+	lineageTag: cb6fc213-11ec-5d0e-9924-9e5ed5542610
+
+	column 'Snapshot Key'
+		dataType: int64
+		isHidden
+		lineageTag: 91dccb24-b0d8-55c9-9d85-f587ff3e60e2
+		summarizeBy: none
+		sourceColumn: snapshot_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Snapshot Date Key'
+		dataType: int64
+		isHidden
+		lineageTag: 781815d2-7e8b-5d25-bb7e-cca987f514b5
+		summarizeBy: none
+		sourceColumn: snapshot_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Key'
+		dataType: int64
+		isHidden
+		lineageTag: 29f21461-f1fb-5141-a1a8-b759b8f4a935
+		summarizeBy: none
+		sourceColumn: category_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Closing Stock Value'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 3953b117-3207-51af-bf4c-42deda239be4
+		summarizeBy: sum
+		sourceColumn: closing_stock_value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Inventory Snapshot' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "dw", Item = "fact_inventory_snapshot"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

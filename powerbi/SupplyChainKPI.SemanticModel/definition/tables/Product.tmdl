@@ -1,0 +1,72 @@
+table Product
+	lineageTag: ef18dd2d-b519-5b11-ab6b-c586547f2b43
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		lineageTag: f99d3f40-4641-5175-9ea4-f56cb7e62ec9
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 5d82703a-4b09-52da-b56f-d1d16b388e79
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Key'
+		dataType: int64
+		isHidden
+		lineageTag: 36ed2c1c-6e00-5c07-a9b8-a9bb0e8a5abc
+		summarizeBy: none
+		sourceColumn: category_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weight (g)'
+		dataType: int64
+		lineageTag: df447dee-9cb8-5052-969b-e72d1d5ddff6
+		summarizeBy: none
+		sourceColumn: weight_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volume (cm3)'
+		dataType: int64
+		lineageTag: b2684770-9274-5256-ae9b-75538723e838
+		summarizeBy: none
+		sourceColumn: volume_cm3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Photos
+		dataType: int64
+		lineageTag: 80315d85-d3e1-5ec4-8f7d-6e61134436f4
+		summarizeBy: none
+		sourceColumn: photos_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Size Band'
+		dataType: string
+		lineageTag: f56e8f8a-63bf-51fd-bae9-b5ab642fc1d0
+		summarizeBy: none
+		sourceColumn: size_band
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "dw", Item = "dim_product"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+
