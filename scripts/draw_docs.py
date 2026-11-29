@@ -185,7 +185,67 @@ def data_model() -> str:
     return "\n".join(out)
 
 
+def style_guide() -> str:
+    """Colours, type scale, layout grid and card anatomy used by every page."""
+    W, H = 1280, 720
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+           f'<rect width="{W}" height="{H}" fill="{SURFACE}"/>',
+           text(24, 44, "Style guide", 24, INK, 600),
+           text(24, 66, "Supply-Chain KPI Dashboard · 1280 × 720 canvas · Segoe UI", 12, MUTED)]
+    # colours
+    out.append(text(24, 110, "Colour", 14, INK, 600))
+    swatches = [("Ink", INK, "text, values"), ("Muted", MUTED, "labels, axes"), ("Surface", SURFACE, "page"),
+                ("Card", CARD, "visual background"), ("Series 1", BLUE, "main measure"),
+                ("Series 2", ORANGE, "second measure"), ("Comparison", "#A3A9B5", "prior year, target"),
+                ("Alert", "#E34948", "failed checks")]
+    for i, (name, hex_, use) in enumerate(swatches):
+        x = 24 + (i % 4) * 150
+        y = 126 + (i // 4) * 104
+        out.append(f'<rect x="{x}" y="{y}" width="132" height="52" rx="6" fill="{hex_}" stroke="#D5D9E0"/>')
+        out.append(text(x, y + 70, name, 12, INK, 600))
+        out.append(text(x, y + 86, f"{hex_.upper()} · {use}", 10, MUTED))
+    out.append(text(24, 350, "Categorical order is fixed (blue, orange, aqua, yellow, …) and colour-blind checked; "
+                             "status red is used only for failures.", 11, MUTED))
+    # type scale
+    out.append(text(680, 110, "Type", 14, INK, 600))
+    ty = [("Page title", 24, 600, "18 pt Semibold"), ("Visual title", 14, 600, "11 pt Semibold"),
+          ("KPI value", 26, 600, "20 pt Semibold"), ("Label / subtitle", 12, 400, "9–10 pt Regular"),
+          ("Table / axis", 11, 400, "9 pt Regular")]
+    y = 140
+    for name, size, wt, spec in ty:
+        out.append(text(680, y + size * 0.8, name, size, INK, wt))
+        out.append(text(1000, y + size * 0.8, spec, 11, MUTED))
+        y += size + 22
+    # grid
+    out.append(text(24, 400, "Layout grid", 14, INK, 600))
+    gx, gy, s = 24, 414, 0.42
+    out.append(f'<rect x="{gx}" y="{gy}" width="{1280 * s:.0f}" height="{720 * s:.0f}" fill="{CARD}" stroke="#D5D9E0"/>')
+    for i in range(6):
+        out.append(f'<rect x="{gx + (24 + i * 210) * s:.0f}" y="{gy + 78 * s:.0f}" width="{194 * s:.0f}" '
+                   f'height="{136 * s:.0f}" fill="{BLUE}" opacity="0.18"/>')
+    for x, y, w, h in [(24, 226, 812, 238), (852, 226, 404, 470), (24, 474, 812, 222)]:
+        out.append(f'<rect x="{gx + x * s:.0f}" y="{gy + y * s:.0f}" width="{w * s:.0f}" height="{h * s:.0f}" '
+                   f'fill="{ORANGE}" opacity="0.15"/>')
+    out.append(text(600, 440, "24 px outer margin, 16 px gutter", 12, INK))
+    out.append(text(600, 460, "Row 1 · header + slicers (y 6–78)", 12, MUTED))
+    out.append(text(600, 478, "Row 2 · 6 KPI cards, 194 × 136", 12, MUTED))
+    out.append(text(600, 496, "Row 3 · trend chart 812 wide + ranking chart 404 wide", 12, MUTED))
+    out.append(text(600, 514, "Row 4 · detail table", 12, MUTED))
+    # card anatomy
+    out.append(text(980, 440, "KPI card", 14, INK, 600))
+    cx, cy = 980, 456
+    out.append(f'<rect x="{cx}" y="{cy}" width="194" height="136" rx="8" fill="{CARD}" stroke="#E3E6EB"/>')
+    out.append(text(cx + 14, cy + 26, "On-time delivery", 13, INK, 600))
+    out.append(text(cx + 28, cy + 80, "93.2%", 26, INK, 600))
+    out.append(text(cx + 28, cy + 104, "+0.2 pp vs 93% target", 10, MUTED))
+    out.append(text(cx, cy + 156, "title = metric · value · comparison line", 10, MUTED))
+    out.append("</svg>")
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
+    (ROOT / "design").mkdir(exist_ok=True)
+    (ROOT / "design" / "style-guide.svg").write_text(style_guide(), encoding="utf-8")
     (ROOT / "design").mkdir(exist_ok=True)
     for i, page in enumerate(sp.build_pages(), 1):
         (ROOT / "design" / f"wireframe-{i:02d}-{page.name}.svg").write_text(wireframe(page), encoding="utf-8")
