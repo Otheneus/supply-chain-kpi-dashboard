@@ -61,8 +61,6 @@ table Customer
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation UnderlyingDateTimeDataType = Date
-
 	partition Customer = m
 		mode: import
 		source =

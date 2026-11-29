@@ -107,7 +107,7 @@ table 'Order Lines'
 		annotation SummarizationSetBy = Automatic
 
 	column 'Unit Price'
-		dataType: double
+		dataType: decimal
 		isHidden
 		formatString: #,0.00
 		lineageTag: ea65b426-c903-57be-b2ef-0d60a681ac58
@@ -117,7 +117,7 @@ table 'Order Lines'
 		annotation SummarizationSetBy = Automatic
 
 	column Freight
-		dataType: double
+		dataType: decimal
 		isHidden
 		formatString: #,0.00
 		lineageTag: c86b5656-b7b3-5965-8780-189a3065e52b
@@ -127,7 +127,7 @@ table 'Order Lines'
 		annotation SummarizationSetBy = Automatic
 
 	column 'Est Unit Cost'
-		dataType: double
+		dataType: decimal
 		isHidden
 		formatString: #,0.00
 		lineageTag: 5340f0c1-940c-51c5-ab8c-082d79b635f3

@@ -137,6 +137,45 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1787.4766488785888,
+            "y": 311.68419476791939
+          },
+          "nodeIndex": "DQ Results",
+          "nodeLineageTag": "8451756a-0f67-5559-a459-c2c8d660604b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1503.4766488785888,
+            "y": 311.68419476791939
+          },
+          "nodeIndex": "DQ Runs",
+          "nodeLineageTag": "73d5d8fe-b778-552a-a175-31f21bd07aa6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2021.4766488785888,
+            "y": 387.68419476791939
+          },
+          "nodeIndex": "DQ Seeded Issues",
+          "nodeLineageTag": "d6334603-2309-5508-86b1-f391377a0f18",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

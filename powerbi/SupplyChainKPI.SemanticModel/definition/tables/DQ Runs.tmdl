@@ -1,0 +1,110 @@
+table 'DQ Runs'
+	lineageTag: 73d5d8fe-b778-552a-a175-31f21bd07aa6
+
+	column 'Run ID'
+		dataType: int64
+		lineageTag: 4fce0fc4-c663-515b-9611-5ed483e8cf98
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Schema'
+		dataType: string
+		lineageTag: 18e8db7f-8d6e-583a-9151-a259d44657d4
+		summarizeBy: none
+		sourceColumn: target_schema
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Started At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 423987a9-0bc7-5006-861d-90548779315d
+		summarizeBy: none
+		sourceColumn: started_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Finished At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: e8590059-d566-53a2-b751-70f03f30369c
+		summarizeBy: none
+		sourceColumn: finished_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Checks Total'
+		dataType: int64
+		isHidden
+		lineageTag: c765fdfa-7edb-5d42-9a6d-517ab6717bbd
+		summarizeBy: none
+		sourceColumn: checks_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Checks Failed'
+		dataType: int64
+		isHidden
+		lineageTag: c7ec8bd3-6073-51b0-aa97-9f04b28c8670
+		summarizeBy: none
+		sourceColumn: checks_failed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Checks Error'
+		dataType: int64
+		isHidden
+		lineageTag: 632de79c-2974-5468-9d00-8badd1b13172
+		summarizeBy: none
+		sourceColumn: checks_error
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Run Status'
+		dataType: string
+		lineageTag: 622cf79f-ef1d-586d-8cf4-c233bd36a942
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Triggered By'
+		dataType: string
+		lineageTag: bb8d1b83-61c6-5517-af87-22ad200d12ea
+		summarizeBy: none
+		sourceColumn: triggered_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Run Label'
+		dataType: string
+		lineageTag: e35c471f-6a4a-58a4-a10c-bb3fc94f65ac
+		summarizeBy: none
+		sourceColumn: run_label
+		sortByColumn: 'Run ID'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duration (s)'
+		dataType: double
+		lineageTag: 0e4a37cc-88cf-567e-a1fd-b8e56b37b6e0
+		summarizeBy: none
+		sourceColumn: duration_s
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'DQ Runs' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "dq", Item = "run_report"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

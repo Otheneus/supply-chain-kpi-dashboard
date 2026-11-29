@@ -1,6 +1,6 @@
 # DAX measures
 
-53 measures in the `KPI Measures` table, grouped by display folder.
+69 measures in the `KPI Measures` table, grouped by display folder.
 The source of truth is [`KPI Measures.tmdl`](../powerbi/SupplyChainKPI.SemanticModel/definition/tables/KPI%20Measures.tmdl).
 
 ## Sales
@@ -464,7 +464,151 @@ Inventory Turns PY =
 CALCULATE ( [Inventory Turns (TTM)], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[In Reporting Window] = 1 )
 ```
 
+## Data Health
+
+### Latest Run ID
+
+Most recent run for the selected target schema.
+
+```dax
+Latest Run ID =
+CALCULATE ( MAX ( 'DQ Runs'[Run ID] ), ALLSELECTED ( 'DQ Runs' ) )
+```
+
+### Last Run
+
+When the latest run finished (text, so it reads the same in every locale).
+
+```dax
+Last Run =
+VAR _r = [Latest Run ID]
+RETURN
+    FORMAT ( CALCULATE ( MAX ( 'DQ Runs'[Finished At] ), REMOVEFILTERS ( 'DQ Runs' ), 'DQ Runs'[Run ID] = _r ), "d mmm" )
+```
+
+### Checks Run (Latest)
+
+Checks executed in the latest run (skipped ones excluded).
+
+```dax
+Checks Run (Latest) =
+VAR _r = [Latest Run ID]
+RETURN
+    CALCULATE ( COUNTROWS ( 'DQ Results' ), 'DQ Results'[Run ID] = _r, 'DQ Results'[Status] <> "skipped" ) + 0
+```
+
+### Failed Checks (Latest)
+
+Checks that failed in the latest run.
+
+```dax
+Failed Checks (Latest) =
+VAR _r = [Latest Run ID]
+RETURN
+    CALCULATE ( COUNTROWS ( 'DQ Results' ), 'DQ Results'[Run ID] = _r, 'DQ Results'[Status] = "failed" ) + 0
+```
+
+### Errored Checks (Latest)
+
+Checks that could not run in the latest run.
+
+```dax
+Errored Checks (Latest) =
+VAR _r = [Latest Run ID]
+RETURN
+    CALCULATE ( COUNTROWS ( 'DQ Results' ), 'DQ Results'[Run ID] = _r, 'DQ Results'[Status] = "error" ) + 0
+```
+
+### Critical Failures (Latest)
+
+Failed checks with critical severity, latest run.
+
+```dax
+Critical Failures (Latest) =
+VAR _r = [Latest Run ID]
+RETURN
+    CALCULATE ( COUNTROWS ( 'DQ Results' ), 'DQ Results'[Run ID] = _r, 'DQ Results'[Status] = "failed", 'DQ Results'[Severity] = "critical" ) + 0
+```
+
+### Pass Rate (Latest)
+
+Share of executed checks that passed in the latest run.
+
+```dax
+Pass Rate (Latest) =
+DIVIDE ( [Checks Run (Latest)] - [Failed Checks (Latest)] - [Errored Checks (Latest)], [Checks Run (Latest)] )
+```
+
+### Check Status (Latest)
+
+Status of each check in the latest run.
+
+```dax
+Check Status (Latest) =
+VAR _r = [Latest Run ID]
+RETURN
+    CALCULATE ( SELECTEDVALUE ( 'DQ Results'[Status] ), 'DQ Results'[Run ID] = _r )
+```
+
+### Flagged (Latest)
+
+Offending rows in the latest run (for count and sum checks: the absolute difference).
+
+```dax
+Flagged (Latest) =
+VAR _r = [Latest Run ID]
+RETURN
+    CALCULATE ( SUM ( 'DQ Results'[Unexpected Count] ), 'DQ Results'[Run ID] = _r )
+```
+
+### Failed Checks (Run)
+
+Failed checks per run, for the run history.
+
+```dax
+Failed Checks (Run) =
+CALCULATE ( COUNTROWS ( 'DQ Results' ), 'DQ Results'[Status] = "failed" ) + 0
+```
+
+### Seeded Issues
+
+Defects injected into dw_seeded.
+
+```dax
+Seeded Issues =
+COUNTROWS ( 'DQ Seeded Issues' )
+```
+
+### Seeded Issues Caught
+
+Seeded defects for which every expected check failed.
+
+```dax
+Seeded Issues Caught =
+CALCULATE ( COUNTROWS ( 'DQ Seeded Issues' ), 'DQ Seeded Issues'[Result] = "Caught" ) + 0
+```
+
 ## Card Labels
+
+### Label DQ Run
+
+Card label: latest run id and trigger.
+
+```dax
+Label DQ Run =
+VAR _r = [Latest Run ID]
+RETURN
+    FORMAT ( CALCULATE ( MAX ( 'DQ Runs'[Finished At] ), REMOVEFILTERS ( 'DQ Runs' ), 'DQ Runs'[Run ID] = _r ), "hh:nn" ) & " · run #" & _r & " · " & CALCULATE ( SELECTEDVALUE ( 'DQ Runs'[Triggered By] ), REMOVEFILTERS ( 'DQ Runs' ), 'DQ Runs'[Run ID] = _r )
+```
+
+### Label DQ Seeded
+
+Card label: seeded defects total.
+
+```dax
+Label DQ Seeded =
+"of " & [Seeded Issues] & " seeded defects"
+```
 
 ### Label Net Sales
 
@@ -563,4 +707,26 @@ Label Sales YTD =
 VAR _v = [Net Sales YTD YoY %]
 RETURN
     IF ( ISBLANK ( _v ), " ", FORMAT ( _v, "+0%;-0%" ) & " vs LY YTD" )
+```
+
+### Label DQ Critical
+
+Card label text: Critical Failures (Latest), formatted.
+
+```dax
+Label DQ Critical =
+VAR _v = [Critical Failures (Latest)]
+RETURN
+    IF ( ISBLANK ( _v ), " ", FORMAT ( _v, "0" ) & " critical" )
+```
+
+### Label DQ Errors
+
+Card label text: Errored Checks (Latest), formatted.
+
+```dax
+Label DQ Errors =
+VAR _v = [Errored Checks (Latest)]
+RETURN
+    IF ( ISBLANK ( _v ), " ", FORMAT ( _v, "0" ) & " could not run" )
 ```

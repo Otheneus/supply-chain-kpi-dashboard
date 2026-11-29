@@ -116,7 +116,7 @@ table Shipments
 		annotation SummarizationSetBy = Automatic
 
 	column 'Goods Value'
-		dataType: double
+		dataType: decimal
 		isHidden
 		lineageTag: 8295f73c-3670-5408-8d71-bd91ba61bfd5
 		summarizeBy: sum
@@ -124,10 +124,8 @@ table Shipments
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column Freight
-		dataType: double
+		dataType: decimal
 		isHidden
 		lineageTag: 58b670df-5869-5926-839c-c5d53c586b30
 		summarizeBy: sum
@@ -135,10 +133,8 @@ table Shipments
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column 'Approval Hours'
-		dataType: double
+		dataType: decimal
 		isHidden
 		lineageTag: df42a563-ca19-5b70-a735-58b11880ed3e
 		summarizeBy: sum
@@ -146,10 +142,8 @@ table Shipments
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column 'Handling Days'
-		dataType: double
+		dataType: decimal
 		isHidden
 		lineageTag: 53411a95-d345-5502-9f3f-e65262e5eae6
 		summarizeBy: sum
@@ -157,10 +151,8 @@ table Shipments
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column 'Transit Days'
-		dataType: double
+		dataType: decimal
 		isHidden
 		lineageTag: 26837e82-c1ff-57ac-b16d-964090409e14
 		summarizeBy: sum
@@ -168,10 +160,8 @@ table Shipments
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column 'Lead Time Days'
-		dataType: double
+		dataType: decimal
 		isHidden
 		lineageTag: fc279976-31ca-52a6-a530-17accc4a10de
 		summarizeBy: sum
@@ -179,18 +169,14 @@ table Shipments
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column 'Promised Days'
-		dataType: double
+		dataType: decimal
 		isHidden
 		lineageTag: 87c46c20-82a2-54e2-8706-48039bc159c3
 		summarizeBy: sum
 		sourceColumn: promised_days
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Is Delivered'
 		dataType: int64
@@ -211,7 +197,7 @@ table Shipments
 		annotation SummarizationSetBy = Automatic
 
 	column 'Days Late'
-		dataType: double
+		dataType: decimal
 		isHidden
 		lineageTag: 4f9a3cf7-3f34-54ff-b405-eb1f49c97814
 		summarizeBy: sum
@@ -219,18 +205,14 @@ table Shipments
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column 'Review Score'
-		dataType: double
+		dataType: decimal
 		isHidden
 		lineageTag: 4d07c560-2269-5ce6-b8a9-63eb0640aca5
 		summarizeBy: sum
 		sourceColumn: review_score
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition Shipments = m
 		mode: import

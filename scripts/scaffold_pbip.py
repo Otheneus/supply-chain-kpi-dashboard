@@ -144,6 +144,50 @@ TABLES: dict[str, dict] = {
     ]),
 }
 
+# Data-quality results, written by the data-quality-monitor project into schema dq.
+TABLES.update({
+    "DQ Runs": dict(src="run_report", schema="dq", cols=[
+        ("Run ID", "run_id", I, {"summarizeBy": "none"}),
+        ("Target Schema", "target_schema", S, {}),
+        ("Started At", "started_at", DT, {"formatString": "yyyy-mm-dd hh:nn"}),
+        ("Finished At", "finished_at", DT, {"formatString": "yyyy-mm-dd hh:nn"}),
+        ("Checks Total", "checks_total", I, HIDE),
+        ("Checks Failed", "checks_failed", I, HIDE),
+        ("Checks Error", "checks_error", I, HIDE),
+        ("Run Status", "status", S, {}),
+        ("Triggered By", "triggered_by", S, {}),
+        ("Run Label", "run_label", S, {"sortByColumn": "Run ID"}),
+        ("Duration (s)", "duration_s", D, {"summarizeBy": "none"}),
+    ]),
+    "DQ Results": dict(src="check_result", schema="dq", cols=[
+        ("Run ID", "run_id", I, HIDE),
+        ("Check ID", "check_id", S, {}),
+        ("Target Schema", "target_schema", S, HIDE),
+        ("Table", "table_name", S, {}),
+        ("Column", "column_name", S, {}),
+        ("Category", "category", S, {}),
+        ("Severity", "severity", S, {}),
+        ("Description", "description", S, {}),
+        ("Expectation", "expectation", S, {}),
+        ("Status", "status", S, {}),
+        ("Unexpected Count", "unexpected_count", I, HIDE),
+        ("Element Count", "element_count", I, HIDE),
+        ("Observed", "observed_value", S, {}),
+        ("Expected", "expected_value", S, {}),
+        ("Sample", "sample", S, {}),
+        ("Duration (ms)", "duration_ms", I, HIDE),
+    ]),
+    "DQ Seeded Issues": dict(src="seeded_issue_report", schema="dq", cols=[
+        ("Issue ID", "issue_id", S, {}),
+        ("Seeded Defect", "description", S, {}),
+        ("Rows Affected", "rows_affected", I, {"summarizeBy": "none"}),
+        ("Expected Checks", "expected_checks", S, {}),
+        ("Caught By", "caught_by", S, {}),
+        ("Verified Run ID", "verified_run_id", I, HIDE),
+        ("Result", "result", S, {}),
+    ]),
+})
+
 # (from table, from column, to table, to column, active)
 RELATIONSHIPS = [
     ("Order Lines", "Order Date Key", "Date", "Date Key", True),
@@ -159,6 +203,7 @@ RELATIONSHIPS = [
     ("Product", "Category Key", "Category", "Category Key", True),
     ("Inventory Snapshot", "Snapshot Date Key", "Date", "Date Key", True),
     ("Inventory Snapshot", "Category Key", "Category", "Category Key", True),
+    ("DQ Results", "Run ID", "DQ Runs", "Run ID", True),
 ]
 
 PCT, DAYS, CUR, NUM, RATIO = "0.0%", "0.0", "\\R$ #,0", "#,0", "0.00"
@@ -279,6 +324,47 @@ MEASURES: list[tuple[str, str, str, str, str]] = [
      "CALCULATE ( [Inventory Turns (TTM)], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[In Reporting Window] = 1 )"),
 ]
 
+_LATEST = "VAR _r = [Latest Run ID]\nRETURN\n    "
+MEASURES += [
+    ("Data Health", "Latest Run ID", "0", "Most recent run for the selected target schema.",
+     "CALCULATE ( MAX ( 'DQ Runs'[Run ID] ), ALLSELECTED ( 'DQ Runs' ) )"),
+    ("Data Health", "Last Run", "", "When the latest run finished (text, so it reads the same in every locale).",
+     _LATEST + "FORMAT ( CALCULATE ( MAX ( 'DQ Runs'[Finished At] ), REMOVEFILTERS ( 'DQ Runs' ), "
+               "'DQ Runs'[Run ID] = _r ), \"d mmm\" )"),
+    ("Data Health", "Checks Run (Latest)", NUM, "Checks executed in the latest run (skipped ones excluded).",
+     _LATEST + "CALCULATE ( COUNTROWS ( 'DQ Results' ), 'DQ Results'[Run ID] = _r, "
+               "'DQ Results'[Status] <> \"skipped\" ) + 0"),
+    ("Data Health", "Failed Checks (Latest)", NUM, "Checks that failed in the latest run.",
+     _LATEST + "CALCULATE ( COUNTROWS ( 'DQ Results' ), 'DQ Results'[Run ID] = _r, "
+               "'DQ Results'[Status] = \"failed\" ) + 0"),
+    ("Data Health", "Errored Checks (Latest)", NUM, "Checks that could not run in the latest run.",
+     _LATEST + "CALCULATE ( COUNTROWS ( 'DQ Results' ), 'DQ Results'[Run ID] = _r, "
+               "'DQ Results'[Status] = \"error\" ) + 0"),
+    ("Data Health", "Critical Failures (Latest)", NUM, "Failed checks with critical severity, latest run.",
+     _LATEST + "CALCULATE ( COUNTROWS ( 'DQ Results' ), 'DQ Results'[Run ID] = _r, "
+               "'DQ Results'[Status] = \"failed\", 'DQ Results'[Severity] = \"critical\" ) + 0"),
+    ("Data Health", "Pass Rate (Latest)", PCT, "Share of executed checks that passed in the latest run.",
+     "DIVIDE ( [Checks Run (Latest)] - [Failed Checks (Latest)] - [Errored Checks (Latest)], [Checks Run (Latest)] )"),
+    ("Data Health", "Check Status (Latest)", "", "Status of each check in the latest run.",
+     _LATEST + "CALCULATE ( SELECTEDVALUE ( 'DQ Results'[Status] ), 'DQ Results'[Run ID] = _r )"),
+    ("Data Health", "Flagged (Latest)", NUM,
+     "Offending rows in the latest run (for count and sum checks: the absolute difference).",
+     _LATEST + "CALCULATE ( SUM ( 'DQ Results'[Unexpected Count] ), 'DQ Results'[Run ID] = _r )"),
+    ("Data Health", "Failed Checks (Run)", NUM, "Failed checks per run, for the run history.",
+     "CALCULATE ( COUNTROWS ( 'DQ Results' ), 'DQ Results'[Status] = \"failed\" ) + 0"),
+    ("Data Health", "Seeded Issues", NUM, "Defects injected into dw_seeded.",
+     "COUNTROWS ( 'DQ Seeded Issues' )"),
+    ("Data Health", "Seeded Issues Caught", NUM, "Seeded defects for which every expected check failed.",
+     "CALCULATE ( COUNTROWS ( 'DQ Seeded Issues' ), 'DQ Seeded Issues'[Result] = \"Caught\" ) + 0"),
+    ("Card Labels", "Label DQ Run", "", "Card label: latest run id and trigger.",
+     _LATEST + "FORMAT ( CALCULATE ( MAX ( 'DQ Runs'[Finished At] ), REMOVEFILTERS ( 'DQ Runs' ), "
+               "'DQ Runs'[Run ID] = _r ), \"hh:nn\" ) & \" · run #\" & _r & \" · \" & "
+               "CALCULATE ( SELECTEDVALUE ( 'DQ Runs'[Triggered By] ), REMOVEFILTERS ( 'DQ Runs' ), "
+               "'DQ Runs'[Run ID] = _r )"),
+    ("Card Labels", "Label DQ Seeded", "", "Card label: seeded defects total.",
+     "\"of \" & [Seeded Issues] & \" seeded defects\""),
+]
+
 # Text measures that feed card labels (comparison shown under the value).
 # (key, label, comparison measure, format, suffix)
 CARD_LABELS = [
@@ -291,6 +377,8 @@ CARD_LABELS = [
     ("Review", "Review Score Gap Late vs On-Time", "+0.00;-0.00", "late vs on-time"),
     ("Buffer", "Avg Promised (days)", "0.0", "days promised"),
     ("Sales YTD", "Net Sales YTD YoY %", "+0%;-0%", "vs LY YTD"),
+    ("DQ Critical", "Critical Failures (Latest)", "0", "critical"),
+    ("DQ Errors", "Errored Checks (Latest)", "0", "could not run"),
 ]
 for key, comp, fmt, suffix in CARD_LABELS:
     MEASURES.append(("Card Labels", f"Label {key}", "", f"Card label text: {comp}, formatted.",
@@ -338,7 +426,7 @@ def table_tmdl(name: str, spec: dict) -> str:
         "\t\tsource =",
         "\t\t\t\tlet",
         "\t\t\t\t    Source = PostgreSQL.Database(PgServer, PgDatabase),",
-        f"\t\t\t\t    Data = Source{{[Schema = \"dw\", Item = \"{spec['src']}\"]}}[Data]",
+        f"\t\t\t\t    Data = Source{{[Schema = \"{spec.get('schema', 'dw')}\", Item = \"{spec['src']}\"]}}[Data]",
         "\t\t\t\tin",
         "\t\t\t\t    Data",
         "",
@@ -521,13 +609,22 @@ def header(page: Page, title: str, subtitle: str) -> None:
     })
 
 
-def slicer(page: Page, vid: str, x, y, w, h, field, title: str, dropdown=True) -> None:
+def slicer(page: Page, vid: str, x, y, w, h, field, title: str, dropdown=True, selected: str | None = None) -> None:
+    extra = {}
+    if selected is not None:
+        ent, prop = field["Column"]["Expression"]["SourceRef"]["Entity"], field["Column"]["Property"]
+        extra["general"] = [{"properties": {"filter": {"filter": {
+            "Version": 2, "From": [{"Name": "d", "Entity": ent, "Type": 0}],
+            "Where": [{"Condition": {"In": {
+                "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "d"}}, "Property": prop}}],
+                "Values": [[{"Literal": {"Value": f"'{selected}'"}}]]}}}]}}}}]
+        extra["selection"] = [{"properties": {"singleSelect": lit(True)}}]
     page.add(vid, x, y, w, h, {
         "visualType": "slicer",
         "query": {"queryState": {"Values": {"projections": [proj(field)]}}},
         "objects": {"data": [{"properties": {"mode": lit("Dropdown" if dropdown else "Basic")}}],
                     "header": [{"properties": {"show": lit(True), "text": lit(title), "fontColor": color(MUTED),
-                                               "textSize": lit(9)}}]},
+                                               "textSize": lit(9)}}], **extra},
         "visualContainerObjects": {"background": [{"properties": {"show": lit(False)}}],
                                    "title": [{"properties": {"show": lit(False)}}]},
         "syncGroup": {"groupName": title, "fieldChanges": True, "filterChanges": True},
@@ -602,7 +699,7 @@ def bar_chart(page, vid, x, y, w, h, cat, value, title, subtitle=None, fill=BLUE
     page.add(vid, x, y, w, h, v)
 
 
-def table(page, vid, x, y, w, h, cols: list[dict], title, subtitle=None, sort_field=None):
+def table(page, vid, x, y, w, h, cols: list[dict], title, subtitle=None, sort_field=None, totals=True):
     q = {"queryState": {"Values": {"projections": [proj(f) for f in cols]}}}
     if sort_field:
         q["sortDefinition"] = {"sort": [{"field": sort_field, "direction": "Descending"}], "isDefaultSort": False}
@@ -614,7 +711,7 @@ def table(page, vid, x, y, w, h, cols: list[dict], title, subtitle=None, sort_fi
                                                "backColorPrimary": color(CARD), "backColorSecondary": color("#FAFAFB")}}],
                     "grid": [{"properties": {"gridHorizontal": lit(True), "gridHorizontalColor": color("#ECEEF1"),
                                              "rowPadding": lit(3)}}],
-                    "total": [{"properties": {"totals": lit(True)}}]},
+                    "total": [{"properties": {"totals": lit(totals)}}]},
         "visualContainerObjects": container(title, subtitle)})
 
 
@@ -697,7 +794,34 @@ def build_pages() -> list[Page]:
           [c("Category", "Category"), m("COGS"), m("Avg Inventory Value"), m("Inventory Turns (TTM)"),
            m("Days of Inventory (TTM)")],
           "Inventory by category", None, sort_field=m("COGS"))
-    return [p1, p2, p3]
+    # ------------------------------------------------------------ Data Health
+    p4 = Page("datahealth", "Data Health")
+    header(p4, "Data health",
+           "Great Expectations checks on the warehouse, run daily by data-quality-monitor · "
+           "pick dw_seeded to see the seeded-defect test")
+    slicer(p4, "slicerTarget", 1112, 18, 144, 52, c("DQ Runs", "Target Schema"), "Target schema", selected="dw")
+    cards4 = [("Last Run", "Last run", "DQ Run"),
+              ("Checks Run (Latest)", "Checks run", None),
+              ("Failed Checks (Latest)", "Failed checks", "DQ Critical"),
+              ("Pass Rate (Latest)", "Pass rate", None),
+              ("Errored Checks (Latest)", "Errored checks", None),
+              ("Seeded Issues Caught", "Seeded defects caught", "DQ Seeded")]
+    for i, (v, lab, lm) in enumerate(cards4):
+        kpi_card(p4, f"card{i + 1}", 24 + i * (cw + gap), 78, cw, 136, v, lab, lm)
+    bar_chart(p4, "failCat", 24, 226, 560, 238, c("DQ Results", "Category"), "Failed Checks (Latest)",
+              "Failed checks by category", "Latest run of the selected target", fill=RED)
+    bar_chart(p4, "failRun", 600, 226, 656, 238, c("DQ Runs", "Run Label"), "Failed Checks (Run)",
+              "Failed checks per run", "Run history of the selected target", horizontal=False, sort_desc=False,
+              fill=RED)
+    table(p4, "checkTable", 24, 474, 800, 222,
+          [c("DQ Results", "Check ID"), c("DQ Results", "Category"), m("Check Status (Latest)"),
+           m("Flagged (Latest)"), c("DQ Results", "Description")],
+          "Checks, latest run", "Most rows flagged first", sort_field=m("Flagged (Latest)"), totals=False)
+    table(p4, "seededTable", 840, 474, 416, 222,
+          [c("DQ Seeded Issues", "Issue ID"), c("DQ Seeded Issues", "Result"),
+           c("DQ Seeded Issues", "Rows Affected"), c("DQ Seeded Issues", "Seeded Defect")],
+          "Seeded-defect test", "Injected into dw_seeded; caught = every expected check failed", totals=False)
+    return [p1, p2, p3, p4]
 
 
 def build_report(base_theme: Path) -> None:

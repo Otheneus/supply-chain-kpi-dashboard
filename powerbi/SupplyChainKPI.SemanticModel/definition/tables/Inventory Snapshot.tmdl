@@ -29,7 +29,7 @@ table 'Inventory Snapshot'
 		annotation SummarizationSetBy = Automatic
 
 	column 'Closing Stock Value'
-		dataType: double
+		dataType: decimal
 		isHidden
 		formatString: #,0
 		lineageTag: 3953b117-3207-51af-bf4c-42deda239be4
