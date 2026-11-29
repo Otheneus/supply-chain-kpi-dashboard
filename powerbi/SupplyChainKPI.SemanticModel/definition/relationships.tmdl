@@ -51,3 +51,7 @@ relationship 1c6cb62e-84e0-5878-8317-802615dd1c4e
 	fromColumn: 'Inventory Snapshot'.'Category Key'
 	toColumn: Category.'Category Key'
 
+relationship d05c8628-6784-5bc0-9453-e30b4ea7ea5b
+	fromColumn: 'DQ Results'.'Run ID'
+	toColumn: 'DQ Runs'.'Run ID'
+

@@ -36,10 +36,10 @@ table Category
 		annotation SummarizationSetBy = Automatic
 
 	column 'Cost Ratio'
-		dataType: double
+		dataType: decimal
 		formatString: 0.0%
 		lineageTag: 88ec89c6-23a8-55a2-8b7d-af04d559550e
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: cost_ratio
 
 		annotation SummarizationSetBy = Automatic

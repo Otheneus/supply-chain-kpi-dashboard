@@ -1,0 +1,147 @@
+table 'DQ Results'
+	lineageTag: 8451756a-0f67-5559-a459-c2c8d660604b
+
+	column 'Run ID'
+		dataType: int64
+		isHidden
+		lineageTag: e9e6f362-1a71-5331-9b2f-a422f5387f51
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Check ID'
+		dataType: string
+		lineageTag: a6e1cde2-444e-5266-b78f-17f92fcb376f
+		summarizeBy: none
+		sourceColumn: check_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Schema'
+		dataType: string
+		isHidden
+		lineageTag: e2a42747-828c-5437-831f-446fcaa27dfe
+		summarizeBy: none
+		sourceColumn: target_schema
+
+		annotation SummarizationSetBy = Automatic
+
+	column Table
+		dataType: string
+		lineageTag: 7a0f1ed9-f7e2-5ed2-96d9-c8b8f966ea9a
+		summarizeBy: none
+		sourceColumn: table_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column
+		dataType: string
+		lineageTag: 8b8f01dd-85be-5baf-a8f2-8de1a00bee92
+		summarizeBy: none
+		sourceColumn: column_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 836d6909-90a8-5868-b289-082248024e41
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Severity
+		dataType: string
+		lineageTag: bf871fa4-632b-5d90-a5f2-13c6a18e34a7
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 46aca832-a52c-52aa-8e98-306ee40383e7
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expectation
+		dataType: string
+		lineageTag: 793085ce-f19b-5d1a-9ccd-a14278294d54
+		summarizeBy: none
+		sourceColumn: expectation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: d783948c-1d4f-523d-80b3-319e917fd14c
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unexpected Count'
+		dataType: int64
+		isHidden
+		lineageTag: 6f031f47-2bd8-514c-830d-79d0c1a8ada4
+		summarizeBy: none
+		sourceColumn: unexpected_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Element Count'
+		dataType: int64
+		isHidden
+		lineageTag: 492c2451-d299-53f8-a101-a33bc1099d7b
+		summarizeBy: none
+		sourceColumn: element_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column Observed
+		dataType: string
+		lineageTag: 2023a905-ae0c-5d92-b9a0-12c2a8574c67
+		summarizeBy: none
+		sourceColumn: observed_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expected
+		dataType: string
+		lineageTag: d1739456-5a40-50bb-905f-1034df98b2e9
+		summarizeBy: none
+		sourceColumn: expected_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sample
+		dataType: string
+		lineageTag: 3201c9ba-ab58-588b-b45e-329b9e4c643a
+		summarizeBy: none
+		sourceColumn: sample
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duration (ms)'
+		dataType: int64
+		isHidden
+		lineageTag: 351bb449-4ac6-567d-a06e-da380e475216
+		summarizeBy: none
+		sourceColumn: duration_ms
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DQ Results' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "dq", Item = "check_result"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,71 @@
+table 'DQ Seeded Issues'
+	lineageTag: d6334603-2309-5508-86b1-f391377a0f18
+
+	column 'Issue ID'
+		dataType: string
+		lineageTag: 16ea3a76-6ab3-5e22-b32f-3b3c5ceae6dd
+		summarizeBy: none
+		sourceColumn: issue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seeded Defect'
+		dataType: string
+		lineageTag: 2632b696-70e9-5450-8fb1-4f486d224561
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rows Affected'
+		dataType: int64
+		lineageTag: e08c9e0c-089e-5168-9403-a16fa6ff1aeb
+		summarizeBy: none
+		sourceColumn: rows_affected
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Expected Checks'
+		dataType: string
+		lineageTag: d96e0e4f-577e-5bd3-bbea-bd8a96801f1a
+		summarizeBy: none
+		sourceColumn: expected_checks
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Caught By'
+		dataType: string
+		lineageTag: d8656747-9e5f-5b32-89b1-c6648bc6405c
+		summarizeBy: none
+		sourceColumn: caught_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Verified Run ID'
+		dataType: int64
+		isHidden
+		lineageTag: 6e726cc7-5ea0-567f-961d-1af6933033c8
+		summarizeBy: none
+		sourceColumn: verified_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Result
+		dataType: string
+		lineageTag: fad91bde-b958-5028-8243-95d5101ad6a2
+		summarizeBy: none
+		sourceColumn: result
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DQ Seeded Issues' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema = "dq", Item = "seeded_issue_report"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -45,7 +45,7 @@ Kaggle zip ──► python/download.py ──► data/raw/*.csv
                                           │
                      Power Query (M)  ◄───┘   PostgreSQL.Database(PgServer, PgDatabase)
                                           │
-                     TMDL model + 53 DAX measures ──► PBIR report (3 pages)
+                     TMDL model + 69 DAX measures ──► PBIR report (4 pages)
 ```
 
 ### Cleaning (`python/clean.py`)
@@ -96,7 +96,8 @@ The page says so in its subtitle. Sales, delivery and lead-time figures are all 
 
 ## DAX measures
 
-44 KPI measures in display folders (Sales, Growth, Delivery, Lead Time, Inventory), plus 9 small
+44 KPI measures in display folders (Sales, Growth, Delivery, Lead Time, Inventory), 12 Data Health
+measures, plus 13 small
 text measures that write the comparison line under each card. All of them, with descriptions, are in
 [`dax/measures.md`](dax/measures.md). The main ones:
 
@@ -130,6 +131,20 @@ Two details worth knowing:
 * **TTM turns.** The first version took the first snapshot date from the current filter context,
   so every month looked like its own first month and turns fell month after month. It now reads
   that date with `REMOVEFILTERS ( 'Date' )`.
+
+## Data Health page
+
+The fourth page reports on the warehouse itself. A separate project,
+[data-quality-monitor](https://github.com/Otheneus/data-quality-monitor), runs 99 Great Expectations
+checks on this star schema every day (nulls, duplicates, orphan keys, ranges, cross-table rules,
+source-vs-warehouse reconciliation, row-count drift) and writes the results to schema `dq` in the
+same PostgreSQL database. The page reads three tables from there: `DQ Runs`, `DQ Results` and
+`DQ Seeded Issues`.
+
+![Data Health page](docs/screenshots/04-data-health.jpg)
+
+Pick `dw_seeded` in the slicer to see the seeded-defect test: a copy of the warehouse with 12
+injected errors, all 12 caught.
 
 ## Design
 

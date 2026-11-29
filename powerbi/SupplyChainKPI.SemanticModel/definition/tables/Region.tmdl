@@ -37,26 +37,22 @@ table Region
 		annotation SummarizationSetBy = Automatic
 
 	column Latitude
-		dataType: double
+		dataType: decimal
 		lineageTag: 6cc6ecec-0165-56f6-8a21-b63a79487b1d
 		dataCategory: Latitude
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: latitude
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column Longitude
-		dataType: double
+		dataType: decimal
 		lineageTag: 887cfe72-54fd-5251-b0ab-e8299427861c
 		dataCategory: Longitude
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: longitude
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition Region = m
 		mode: import

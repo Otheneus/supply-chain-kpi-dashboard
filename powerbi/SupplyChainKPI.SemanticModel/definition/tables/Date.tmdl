@@ -21,8 +21,6 @@ table Date
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation UnderlyingDateTimeDataType = Date
-
 	column Year
 		dataType: int64
 		formatString: 0
@@ -109,8 +107,6 @@ table Date
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation UnderlyingDateTimeDataType = Date
-
 	column 'In Reporting Window'
 		dataType: int64
 		lineageTag: 0d30eab5-e84a-5e50-bd3c-0ed4f089516f
@@ -134,15 +130,6 @@ table Date
 		summarizeBy: none
 		sourceColumn: month_label
 		sortByColumn: 'Month Key'
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'quarter 2'
-		dataType: int64
-		formatString: 0
-		lineageTag: b7a2d665-6852-44e3-b661-678dc006ba82
-		summarizeBy: sum
-		sourceColumn: quarter
 
 		annotation SummarizationSetBy = Automatic
 
