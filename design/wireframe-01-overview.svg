@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#F4F5F7"/>
+<text x="24" y="36" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24" fill="#1D2433" font-weight="600" text-anchor="start">Supply-Chain KPI Dashboard</text>
+<text x="24" y="58" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#5B6475" font-weight="400" text-anchor="start">Olist marketplace, Brazil · orders placed Jan 2017 – Aug 2018 (complete months) · R$ = Brazilian real</text>
+<text x="960" y="32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">Year</text>
+<rect x="960" y="40" width="140" height="26" rx="4" fill="#FFFFFF" stroke="#C9CED6"/>
+<text x="968" y="58" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">All</text>
+<path d="M1082 50 l5 5 l5 -5" fill="none" stroke="#5B6475"/>
+<text x="1112" y="32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">Customer region</text>
+<rect x="1112" y="40" width="144" height="26" rx="4" fill="#FFFFFF" stroke="#C9CED6"/>
+<text x="1120" y="58" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">All</text>
+<path d="M1238 50 l5 5 l5 -5" fill="none" stroke="#5B6475"/>
+<rect x="24" y="78" width="194" height="136" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="38" y="104" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#1D2433" font-weight="600" text-anchor="start">Net sales</text>
+<rect x="38" y="130" width="87" height="26" rx="4" fill="#1D2433" opacity="0.85"/>
+<rect x="38" y="170" width="126" height="8" rx="4" fill="#C9CED6"/>
+<rect x="234" y="78" width="194" height="136" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="248" y="104" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#1D2433" font-weight="600" text-anchor="start">Orders</text>
+<rect x="248" y="130" width="87" height="26" rx="4" fill="#1D2433" opacity="0.85"/>
+<rect x="248" y="170" width="126" height="8" rx="4" fill="#C9CED6"/>
+<rect x="444" y="78" width="194" height="136" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="458" y="104" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#1D2433" font-weight="600" text-anchor="start">On-time delivery</text>
+<rect x="458" y="130" width="87" height="26" rx="4" fill="#1D2433" opacity="0.85"/>
+<rect x="458" y="170" width="126" height="8" rx="4" fill="#C9CED6"/>
+<rect x="654" y="78" width="194" height="136" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="668" y="104" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#1D2433" font-weight="600" text-anchor="start">Avg lead time, days</text>
+<rect x="668" y="130" width="87" height="26" rx="4" fill="#1D2433" opacity="0.85"/>
+<rect x="668" y="170" width="126" height="8" rx="4" fill="#C9CED6"/>
+<rect x="864" y="78" width="194" height="136" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="878" y="104" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#1D2433" font-weight="600" text-anchor="start">Inventory turns, TTM</text>
+<rect x="878" y="130" width="87" height="26" rx="4" fill="#1D2433" opacity="0.85"/>
+<rect x="878" y="170" width="126" height="8" rx="4" fill="#C9CED6"/>
+<rect x="1074" y="78" width="194" height="136" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="1088" y="104" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#1D2433" font-weight="600" text-anchor="start">Avg review (1-5)</text>
+<rect x="1088" y="130" width="87" height="26" rx="4" fill="#1D2433" opacity="0.85"/>
+<rect x="1088" y="170" width="126" height="8" rx="4" fill="#C9CED6"/>
+<rect x="24" y="226" width="812" height="238" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="38" y="250" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#1D2433" font-weight="600" text-anchor="start">Net sales by month</text>
+<text x="38" y="268" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">Dashed grey line: same month a year earlier</text>
+<text x="822" y="250" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="end">Line chart</text>
+<polyline points="40,399 134,382 235,386 336,358 430,366 524,341 625,350 726,333 820,336" fill="none" stroke="#2A78D6" stroke-width="2"/><line x1="40" y1="448" x2="820" y2="448" stroke="#C9CED6"/>
+<rect x="852" y="226" width="404" height="238" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="866" y="250" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#1D2433" font-weight="600" text-anchor="start">On-time delivery by customer region</text>
+<text x="866" y="268" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">Share of delivered orders on or before promise date</text>
+<text x="1242" y="250" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="end">Bar chart</text>
+<rect x="928" y="287.0" width="275" height="15" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="290.0" width="48" height="6" rx="3" fill="#C9CED6"/><rect x="928" y="310.42857142857144" width="243" height="15" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="313.42857142857144" width="48" height="6" rx="3" fill="#C9CED6"/><rect x="928" y="333.85714285714283" width="211" height="15" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="336.85714285714283" width="48" height="6" rx="3" fill="#C9CED6"/><rect x="928" y="357.2857142857143" width="179" height="15" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="360.2857142857143" width="48" height="6" rx="3" fill="#C9CED6"/><rect x="928" y="380.7142857142857" width="147" height="15" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="383.7142857142857" width="48" height="6" rx="3" fill="#C9CED6"/><rect x="928" y="404.1428571428571" width="115" height="15" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="407.1428571428571" width="48" height="6" rx="3" fill="#C9CED6"/><rect x="928" y="427.57142857142856" width="83" height="15" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="430.57142857142856" width="48" height="6" rx="3" fill="#C9CED6"/>
+<rect x="24" y="474" width="600" height="222" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="38" y="498" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#1D2433" font-weight="600" text-anchor="start">On-time delivery by order month</text>
+<text x="610" y="498" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="end">Line chart</text>
+<polyline points="40,631 108,615 182,618 256,591 324,599 392,575 466,583 540,567 608,570" fill="none" stroke="#2A78D6" stroke-width="2"/><line x1="40" y1="680" x2="608" y2="680" stroke="#C9CED6"/>
+<rect x="640" y="474" width="616" height="222" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="654" y="498" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#1D2433" font-weight="600" text-anchor="start">Top categories</text>
+<text x="1242" y="498" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="end">Table</text>
+<rect x="656" y="522" width="103" height="7" rx="3" fill="#E3E6EB"/><rect x="773" y="522" width="103" height="7" rx="3" fill="#E3E6EB"/><rect x="890" y="522" width="103" height="7" rx="3" fill="#E3E6EB"/><rect x="1006" y="522" width="103" height="7" rx="3" fill="#E3E6EB"/><rect x="1123" y="522" width="103" height="7" rx="3" fill="#E3E6EB"/><rect x="656" y="542" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="773" y="542" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="890" y="542" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1006" y="542" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1123" y="542" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="656" y="562" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="773" y="562" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="890" y="562" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1006" y="562" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1123" y="562" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="656" y="582" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="773" y="582" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="890" y="582" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1006" y="582" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1123" y="582" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="656" y="602" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="773" y="602" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="890" y="602" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1006" y="602" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1123" y="602" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="656" y="622" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="773" y="622" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="890" y="622" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1006" y="622" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1123" y="622" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="656" y="642" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="773" y="642" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="890" y="642" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1006" y="642" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1123" y="642" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="656" y="662" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="773" y="662" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="890" y="662" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1006" y="662" width="103" height="7" rx="3" fill="#C9CED6"/><rect x="1123" y="662" width="103" height="7" rx="3" fill="#C9CED6"/>
+</svg>

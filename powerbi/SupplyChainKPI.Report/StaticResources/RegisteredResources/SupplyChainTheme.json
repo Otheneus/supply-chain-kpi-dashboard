@@ -1,0 +1,63 @@
+{
+  "name": "SupplyChainTheme",
+  "dataColors": [
+    "#2A78D6",
+    "#EB6834",
+    "#1BAF7A",
+    "#EDA100",
+    "#E87BA4",
+    "#008300",
+    "#6250D6",
+    "#E34948"
+  ],
+  "foreground": "#1D2433",
+  "foregroundNeutralSecondary": "#5B6475",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F5F7",
+  "tableAccent": "#2A78D6",
+  "good": "#008300",
+  "neutral": "#EDA100",
+  "bad": "#E34948",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1D2433",
+      "fontSize": 11
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#5B6475",
+      "fontSize": 9
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1D2433",
+      "fontSize": 24
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F5F7"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F5F7"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
