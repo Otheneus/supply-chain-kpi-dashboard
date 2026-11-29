@@ -1,0 +1,20 @@
+{
+  "orders_raw": 99441,
+  "carrier_before_purchase_nulled": 166,
+  "delivered_before_purchase_nulled": 0,
+  "delivered_without_date": 8,
+  "products_missing_category": 610,
+  "products_missing_dims": 6,
+  "order_items_raw": 112650,
+  "lead_time_over_120d": 43,
+  "rows_dim_date": 1827,
+  "rows_dim_region": 27,
+  "rows_dim_customer": 96096,
+  "rows_dim_seller": 3095,
+  "rows_dim_category": 74,
+  "rows_dim_product": 32951,
+  "rows_fact_orders": 112650,
+  "rows_fact_shipments": 98666,
+  "rows_fact_inventory_snapshot": 1332,
+  "orders_in_fact": 98666
+}
