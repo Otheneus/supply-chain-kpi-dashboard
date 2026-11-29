@@ -148,18 +148,28 @@ injected errors, all 12 caught.
 
 ## Design
 
+**Figma file: [Supply-Chain KPI Dashboard](https://www.figma.com/design/tFgYW8StLMRQKFC5WeZCyC/Supply-Chain-KPI-Dashboard)**
+
 The layout was planned first as low-fidelity wireframes, one per page, on a 1280 × 720 grid with
 6 KPI cards across the top, a trend chart and a ranking chart in the middle, and a detail table
-at the bottom:
+at the bottom. The Figma file has five frames, all editable layers with text in Inter:
 
-| Overview | Delivery | Inventory |
-|---|---|---|
-| ![](design/wireframe-01-overview.svg) | ![](design/wireframe-02-delivery.svg) | ![](design/wireframe-03-inventory.svg) |
+| Frame | What |
+|---|---|
+| 00 Style guide | colours, type scale, layout grid, KPI-card anatomy |
+| 01 Overview · 02 Delivery & Lead Time · 03 Inventory · 04 Data Health | one wireframe per report page |
 
-**Figma:** _link to be added_. The SVGs in [`design/`](design) import into Figma as editable
-layers (drag the file onto the canvas). The colours follow a colour-blind-checked palette:
-blue `#2A78D6` for the main series, orange `#EB6834` for the second, grey for comparisons.
-They are set in the report theme
+![Style guide](design/style-guide.svg)
+
+| Overview | Delivery | Inventory | Data Health |
+|---|---|---|---|
+| ![](design/wireframe-01-overview.svg) | ![](design/wireframe-02-delivery.svg) | ![](design/wireframe-03-inventory.svg) | ![](design/wireframe-04-datahealth.svg) |
+
+The same boards are kept as SVGs in [`design/`](design), drawn by
+[`scripts/draw_docs.py`](scripts/draw_docs.py) from the same layout grid the PBIR report uses, so the
+design and the report do not drift apart. The colours follow a colour-blind-checked palette:
+blue `#2A78D6` for the main series, orange `#EB6834` for the second, grey for comparisons, red only for
+failed data-quality checks. They are set in the report theme
 ([`SupplyChainTheme.json`](powerbi/SupplyChainKPI.Report/StaticResources/RegisteredResources/SupplyChainTheme.json)).
 
 ## PBIP and Git
