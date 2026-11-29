@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#F4F5F7"/>
+<text x="24" y="36" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24" fill="#1D2433" font-weight="600" text-anchor="start">Inventory turns</text>
+<text x="24" y="58" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#5B6475" font-weight="400" text-anchor="start">Cost and stock levels are SIMULATED from real sales (Olist has no inventory data) – see README</text>
+<text x="960" y="32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">Year</text>
+<rect x="960" y="40" width="140" height="26" rx="4" fill="#FFFFFF" stroke="#C9CED6"/>
+<text x="968" y="58" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">All</text>
+<path d="M1082 50 l5 5 l5 -5" fill="none" stroke="#5B6475"/>
+<text x="1112" y="32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">Category</text>
+<rect x="1112" y="40" width="144" height="26" rx="4" fill="#FFFFFF" stroke="#C9CED6"/>
+<text x="1120" y="58" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">All</text>
+<path d="M1238 50 l5 5 l5 -5" fill="none" stroke="#5B6475"/>
+<rect x="24" y="78" width="194" height="136" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="38" y="104" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#1D2433" font-weight="600" text-anchor="start">Inventory turns, TTM</text>
+<rect x="38" y="130" width="87" height="26" rx="4" fill="#1D2433" opacity="0.85"/>
+<rect x="38" y="170" width="126" height="8" rx="4" fill="#C9CED6"/>
+<rect x="234" y="78" width="194" height="136" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="248" y="104" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#1D2433" font-weight="600" text-anchor="start">Days of inventory</text>
+<rect x="248" y="130" width="87" height="26" rx="4" fill="#1D2433" opacity="0.85"/>
+<rect x="248" y="170" width="126" height="8" rx="4" fill="#C9CED6"/>
+<rect x="444" y="78" width="194" height="136" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="458" y="104" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#1D2433" font-weight="600" text-anchor="start">Closing stock value</text>
+<rect x="458" y="130" width="87" height="26" rx="4" fill="#1D2433" opacity="0.85"/>
+<rect x="458" y="170" width="126" height="8" rx="4" fill="#C9CED6"/>
+<rect x="654" y="78" width="194" height="136" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="668" y="104" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#1D2433" font-weight="600" text-anchor="start">COGS (estimated)</text>
+<rect x="668" y="130" width="87" height="26" rx="4" fill="#1D2433" opacity="0.85"/>
+<rect x="668" y="170" width="126" height="8" rx="4" fill="#C9CED6"/>
+<rect x="864" y="78" width="194" height="136" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="878" y="104" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#1D2433" font-weight="600" text-anchor="start">Gross margin (estimated)</text>
+<rect x="878" y="130" width="87" height="26" rx="4" fill="#1D2433" opacity="0.85"/>
+<rect x="878" y="170" width="126" height="8" rx="4" fill="#C9CED6"/>
+<rect x="1074" y="78" width="194" height="136" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="1088" y="104" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#1D2433" font-weight="600" text-anchor="start">Net sales YTD</text>
+<rect x="1088" y="130" width="87" height="26" rx="4" fill="#1D2433" opacity="0.85"/>
+<rect x="1088" y="170" width="126" height="8" rx="4" fill="#C9CED6"/>
+<rect x="24" y="226" width="812" height="238" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="38" y="250" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#1D2433" font-weight="600" text-anchor="start">Inventory turns, trailing 12 months</text>
+<text x="38" y="268" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">Annualised while fewer than 12 month-ends are available</text>
+<text x="822" y="250" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="end">Line chart</text>
+<polyline points="40,399 134,382 235,386 336,358 430,366 524,341 625,350 726,333 820,336" fill="none" stroke="#2A78D6" stroke-width="2"/><line x1="40" y1="448" x2="820" y2="448" stroke="#C9CED6"/>
+<rect x="852" y="226" width="404" height="470" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="866" y="250" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#1D2433" font-weight="600" text-anchor="start">Days of inventory by category</text>
+<text x="866" y="268" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">Highest first: slowest-moving stock</text>
+<text x="1242" y="250" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="end">Bar chart</text>
+<rect x="928" y="287.0" width="275" height="42" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="290.0" width="48" height="6" rx="3" fill="#C9CED6"/><rect x="928" y="336.5" width="247" height="42" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="339.5" width="48" height="6" rx="3" fill="#C9CED6"/><rect x="928" y="386.0" width="219" height="42" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="389.0" width="48" height="6" rx="3" fill="#C9CED6"/><rect x="928" y="435.5" width="191" height="42" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="438.5" width="48" height="6" rx="3" fill="#C9CED6"/><rect x="928" y="485.0" width="163" height="42" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="488.0" width="48" height="6" rx="3" fill="#C9CED6"/><rect x="928" y="534.5" width="135" height="42" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="537.5" width="48" height="6" rx="3" fill="#C9CED6"/><rect x="928" y="584.0" width="107" height="42" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="587.0" width="48" height="6" rx="3" fill="#C9CED6"/><rect x="928" y="633.5" width="80" height="42" rx="2" fill="#2A78D6" opacity="0.85"/><rect x="868" y="636.5" width="48" height="6" rx="3" fill="#C9CED6"/>
+<rect x="24" y="474" width="812" height="222" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="38" y="498" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#1D2433" font-weight="600" text-anchor="start">Inventory by category</text>
+<text x="822" y="498" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="end">Table</text>
+<rect x="40" y="522" width="142" height="7" rx="3" fill="#E3E6EB"/><rect x="196" y="522" width="142" height="7" rx="3" fill="#E3E6EB"/><rect x="352" y="522" width="142" height="7" rx="3" fill="#E3E6EB"/><rect x="508" y="522" width="142" height="7" rx="3" fill="#E3E6EB"/><rect x="664" y="522" width="142" height="7" rx="3" fill="#E3E6EB"/><rect x="40" y="542" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="196" y="542" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="352" y="542" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="508" y="542" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="664" y="542" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="40" y="562" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="196" y="562" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="352" y="562" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="508" y="562" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="664" y="562" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="40" y="582" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="196" y="582" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="352" y="582" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="508" y="582" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="664" y="582" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="40" y="602" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="196" y="602" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="352" y="602" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="508" y="602" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="664" y="602" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="40" y="622" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="196" y="622" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="352" y="622" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="508" y="622" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="664" y="622" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="40" y="642" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="196" y="642" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="352" y="642" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="508" y="642" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="664" y="642" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="40" y="662" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="196" y="662" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="352" y="662" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="508" y="662" width="142" height="7" rx="3" fill="#C9CED6"/><rect x="664" y="662" width="142" height="7" rx="3" fill="#C9CED6"/>
+</svg>
