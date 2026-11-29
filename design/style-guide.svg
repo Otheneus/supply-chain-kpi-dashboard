@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#F4F5F7"/>
+<text x="24" y="44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24" fill="#1D2433" font-weight="600" text-anchor="start">Style guide</text>
+<text x="24" y="66" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#5B6475" font-weight="400" text-anchor="start">Supply-Chain KPI Dashboard · 1280 × 720 canvas · Segoe UI</text>
+<text x="24" y="110" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#1D2433" font-weight="600" text-anchor="start">Colour</text>
+<rect x="24" y="126" width="132" height="52" rx="6" fill="#1D2433" stroke="#D5D9E0"/>
+<text x="24" y="196" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1D2433" font-weight="600" text-anchor="start">Ink</text>
+<text x="24" y="212" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="start">#1D2433 · text, values</text>
+<rect x="174" y="126" width="132" height="52" rx="6" fill="#5B6475" stroke="#D5D9E0"/>
+<text x="174" y="196" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1D2433" font-weight="600" text-anchor="start">Muted</text>
+<text x="174" y="212" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="start">#5B6475 · labels, axes</text>
+<rect x="324" y="126" width="132" height="52" rx="6" fill="#F4F5F7" stroke="#D5D9E0"/>
+<text x="324" y="196" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1D2433" font-weight="600" text-anchor="start">Surface</text>
+<text x="324" y="212" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="start">#F4F5F7 · page</text>
+<rect x="474" y="126" width="132" height="52" rx="6" fill="#FFFFFF" stroke="#D5D9E0"/>
+<text x="474" y="196" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1D2433" font-weight="600" text-anchor="start">Card</text>
+<text x="474" y="212" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="start">#FFFFFF · visual background</text>
+<rect x="24" y="230" width="132" height="52" rx="6" fill="#2A78D6" stroke="#D5D9E0"/>
+<text x="24" y="300" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1D2433" font-weight="600" text-anchor="start">Series 1</text>
+<text x="24" y="316" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="start">#2A78D6 · main measure</text>
+<rect x="174" y="230" width="132" height="52" rx="6" fill="#EB6834" stroke="#D5D9E0"/>
+<text x="174" y="300" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1D2433" font-weight="600" text-anchor="start">Series 2</text>
+<text x="174" y="316" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="start">#EB6834 · second measure</text>
+<rect x="324" y="230" width="132" height="52" rx="6" fill="#A3A9B5" stroke="#D5D9E0"/>
+<text x="324" y="300" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1D2433" font-weight="600" text-anchor="start">Comparison</text>
+<text x="324" y="316" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="start">#A3A9B5 · prior year, target</text>
+<rect x="474" y="230" width="132" height="52" rx="6" fill="#E34948" stroke="#D5D9E0"/>
+<text x="474" y="300" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1D2433" font-weight="600" text-anchor="start">Alert</text>
+<text x="474" y="316" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="start">#E34948 · failed checks</text>
+<text x="24" y="350" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">Categorical order is fixed (blue, orange, aqua, yellow, …) and colour-blind checked; status red is used only for failures.</text>
+<text x="680" y="110" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#1D2433" font-weight="600" text-anchor="start">Type</text>
+<text x="680" y="159.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24" fill="#1D2433" font-weight="600" text-anchor="start">Page title</text>
+<text x="1000" y="159.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">18 pt Semibold</text>
+<text x="680" y="197.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#1D2433" font-weight="600" text-anchor="start">Visual title</text>
+<text x="1000" y="197.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">11 pt Semibold</text>
+<text x="680" y="242.8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="26" fill="#1D2433" font-weight="600" text-anchor="start">KPI value</text>
+<text x="1000" y="242.8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">20 pt Semibold</text>
+<text x="680" y="279.6" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1D2433" font-weight="400" text-anchor="start">Label / subtitle</text>
+<text x="1000" y="279.6" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">9–10 pt Regular</text>
+<text x="680" y="312.8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#1D2433" font-weight="400" text-anchor="start">Table / axis</text>
+<text x="1000" y="312.8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5B6475" font-weight="400" text-anchor="start">9 pt Regular</text>
+<text x="24" y="400" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#1D2433" font-weight="600" text-anchor="start">Layout grid</text>
+<rect x="24" y="414" width="538" height="302" fill="#FFFFFF" stroke="#D5D9E0"/>
+<rect x="34" y="447" width="81" height="57" fill="#2A78D6" opacity="0.18"/>
+<rect x="122" y="447" width="81" height="57" fill="#2A78D6" opacity="0.18"/>
+<rect x="210" y="447" width="81" height="57" fill="#2A78D6" opacity="0.18"/>
+<rect x="299" y="447" width="81" height="57" fill="#2A78D6" opacity="0.18"/>
+<rect x="387" y="447" width="81" height="57" fill="#2A78D6" opacity="0.18"/>
+<rect x="475" y="447" width="81" height="57" fill="#2A78D6" opacity="0.18"/>
+<rect x="34" y="509" width="341" height="100" fill="#EB6834" opacity="0.15"/>
+<rect x="382" y="509" width="170" height="197" fill="#EB6834" opacity="0.15"/>
+<rect x="34" y="613" width="341" height="93" fill="#EB6834" opacity="0.15"/>
+<text x="600" y="440" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1D2433" font-weight="400" text-anchor="start">24 px outer margin, 16 px gutter</text>
+<text x="600" y="460" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#5B6475" font-weight="400" text-anchor="start">Row 1 · header + slicers (y 6–78)</text>
+<text x="600" y="478" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#5B6475" font-weight="400" text-anchor="start">Row 2 · 6 KPI cards, 194 × 136</text>
+<text x="600" y="496" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#5B6475" font-weight="400" text-anchor="start">Row 3 · trend chart 812 wide + ranking chart 404 wide</text>
+<text x="600" y="514" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#5B6475" font-weight="400" text-anchor="start">Row 4 · detail table</text>
+<text x="980" y="440" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#1D2433" font-weight="600" text-anchor="start">KPI card</text>
+<rect x="980" y="456" width="194" height="136" rx="8" fill="#FFFFFF" stroke="#E3E6EB"/>
+<text x="994" y="482" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#1D2433" font-weight="600" text-anchor="start">On-time delivery</text>
+<text x="1008" y="536" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="26" fill="#1D2433" font-weight="600" text-anchor="start">93.2%</text>
+<text x="1008" y="560" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="start">+0.2 pp vs 93% target</text>
+<text x="980" y="612" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5B6475" font-weight="400" text-anchor="start">title = metric · value · comparison line</text>
+</svg>
